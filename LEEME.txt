@@ -1,0 +1,41 @@
+FRAGMENT_07 — DEMO WEB v0.5.2
+NEO TOXIC
+
+CÓMO PROBAR
+1. Extraé todo el archivo ZIP.
+2. Entrá en la carpeta FRAGMENT_07_web_demo_v0_5_2.
+3. Abrí index.html con Chrome o Microsoft Edge.
+4. Contestá las siete preguntas para obtener cinco canciones.
+
+NOVEDADES v0.5.2
+- Inspirada en el video Comp 1.mp4 compartido por el artista.
+- Eliminamos el temblor: el USB principal se mantiene inmóvil en el centro.
+- Las cuatro piezas adicionales se desplazan muy lentamente una sola vez, se desaceleran y quedan quietas.
+- Sin animaciones repetitivas en el logo Neo Toxic, F_07, FRAGMENT_07 ni 07.
+- La encuesta conserva la transición lateral al cambiar de pregunta.
+- Sin scrollTo automático ni saltos forzados al avanzar.
+- Respeta la preferencia del sistema de movimiento reducido.
+
+NO SE MODIFICÓ
+- Las siete preguntas y sus opciones.
+- El motor y los perfiles del catálogo.
+- Exclusiones de versiones no disponibles/correctas.
+- La selección de exactamente cinco canciones.
+- El logo oficial y el enlace a https://linktr.ee/neotoxic.
+- La integración experimental de Spotify para CAOS (CLUB).
+
+ARCHIVOS IMPORTANTES
+- index.html: entrada principal de la experiencia.
+- estilos.css: estética, animación de ensamblaje y diseño responsive.
+- app.js: interfaz, navegación y resultados.
+- motor-web.js: motor de recomendaciones.
+- catalogo.js: catálogo y preguntas.
+- configuracion.js: enlaces externos y reproductores.
+- assets/: arte original de SC II DELUXE y logo Neo Toxic.
+- PRUEBA_SPOTIFY_CAOS_CLUB.html: prueba independiente del reproductor.
+
+SOBRE EL MOVIMIENTO
+La animación visual NO utiliza el video MP4 directamente: está recreada con CSS sobre las piezas originales,
+para mantener fondo oscuro, bajo peso y un USB principal estable. Después de la entrada, las piezas quedan estáticas.
+
+Para publicar: usá el archivo FRAGMENT_07_web_publicar_v0_5_2.zip, que tiene index.html en su raíz.

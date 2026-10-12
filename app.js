@@ -1,0 +1,209 @@
+/* FRAGMENT_07 — interfaz sin bibliotecas externas. Funciona también abriendo index.html. */
+(() => {
+ 'use strict';
+ const data = window.FRAGMENT07_DATA;
+ const engine = window.FRAGMENT07_ENGINE;
+ const config = window.FRAGMENT07_CONFIG || {};
+ if (!data || !engine) { document.body.textContent = 'No se pudo cargar el catálogo o el motor de recomendaciones.'; return; }
+ const qCount = data.questions.length;
+ const letters = ['a','b','c','d'];
+ const answers = {};
+ let index = 0;
+ let lastResult = null;
+ const $ = id => document.getElementById(id);
+ const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
+ const escapeAttr = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const fmt = n => String(n).padStart(2,'0');
+ const spotifyArtist='https://open.spotify.com/intl-es/artist/3pwwZMRAKhhgDO5XsQcEg8';
+ const validHttpUrl = (s,domain) => {try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&(!domain || (u.hostname===domain || u.hostname.endsWith('.'+domain))) ? u.href : null;}catch(_){return null;}};
+ function setupArtist() {
+   const link=$('artist-link');
+   const artistUrl=validHttpUrl(config.artistWebsite);
+   link.href=artistUrl || spotifyArtist;
+   link.setAttribute('aria-label',artistUrl?'Visitar enlaces oficiales de Neo Toxic':'Visitar Spotify de Neo Toxic');
+   const logo=$('artist-logo');
+   if(typeof config.artistLogo==='string' && /^(assets\/[^?#]+\.(png|webp|svg|jpe?g))$/i.test(config.artistLogo)){
+     logo.onload=()=>{logo.hidden=false;};logo.onerror=()=>{logo.hidden=true;};logo.src=config.artistLogo;
+   }
+ }
+ function mediaFor(item){return (config.trackLinks && typeof config.trackLinks==='object' && config.trackLinks[item.track_id]) || {};}
+ function youtubeId(raw){
+   try{const u=new URL(raw);const host=u.hostname.toLowerCase();let id=null;
+     if(host==='youtu.be' || host==='www.youtu.be')id=u.pathname.slice(1).split('/')[0];
+     else if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(host))id=u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)||[])[1];
+     return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;
+   }catch(_){return null;}
+ }
+ function spotifyEmbedUrl(raw){
+   if(typeof raw!=='string')return null;
+   try{
+     const u=new URL(raw);
+     if(u.protocol!=='https:' || u.hostname!=='open.spotify.com')return null;
+     if(!/^\/embed\/(album|track|playlist|episode)\/[a-zA-Z0-9]+\/?$/.test(u.pathname))return null;
+     return u.href;
+   }catch(_){return null;}
+ }
+ function closeOtherPreviews(){
+   document.querySelectorAll('.track-preview').forEach(n=>n.remove());
+   document.querySelectorAll('.preview-toggle').forEach(b=>{
+     b.textContent=b.dataset.label||'▶ VER PREVIEW';
+     b.setAttribute('aria-expanded','false');
+   });
+ }
+ function showPreview(btn,row,media,title){
+   const open=row.querySelector('.track-preview');
+   if(open){
+     open.remove();btn.textContent=btn.dataset.label||'▶ VER PREVIEW';
+     btn.setAttribute('aria-expanded','false');return;
+   }
+   closeOtherPreviews();
+   const spotifySrc=spotifyEmbedUrl(media.spotifyEmbed);
+   const youtubeVideo=spotifySrc?null:youtubeId(media.youtube);
+   if(!spotifySrc&&!youtubeVideo)return;
+   const wrap=el('div','track-preview');
+   const frame=el('iframe');
+   frame.loading='lazy';
+   frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+   frame.setAttribute('allowfullscreen','');
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   if(spotifySrc){
+     frame.src=spotifySrc;
+     frame.className='spotify-frame';
+     frame.height='152';
+     frame.title=`Reproductor oficial de Spotify del lanzamiento ${title}`;
+     wrap.append(frame,el('div','preview-caption','Reproductor oficial de Spotify. Puede requerir iniciar sesión para escuchar más de una vista previa.'));
+   }else{
+     const s=Number.isInteger(media.previewStart)&&media.previewStart>=0?media.previewStart:0;
+     const e=Number.isInteger(media.previewEnd)&&media.previewEnd>s?media.previewEnd:s+30;
+     frame.src=`https://www.youtube-nocookie.com/embed/${youtubeVideo}?start=${s}&end=${e}&rel=0`;
+     frame.title=`Vista previa de ${title}, desde YouTube`;
+     wrap.append(frame,el('div','preview-caption','Fragmento de YouTube. La reproducción depende de la disponibilidad y los permisos del video.'));
+   }
+   row.append(wrap);
+   btn.textContent='✕ CERRAR REPRODUCTOR';
+   btn.setAttribute('aria-expanded','true');
+ }
+
+ const focusTop = () => {};
+
+ let currentPanel = 'experience';
+ function switchPanel(panel){
+   currentPanel = panel;
+   const aboutBtn=$('about-open-btn');
+   const expPanel=$('experience-panel'), aboutPanel=$('about-panel');
+   const isExp=panel==='experience';
+   aboutBtn.classList.toggle('active', !isExp);
+   aboutBtn.setAttribute('aria-expanded', String(!isExp));
+   expPanel.hidden=!isExp; aboutPanel.hidden=isExp;
+   expPanel.classList.toggle('active',isExp); aboutPanel.classList.toggle('active',!isExp);
+   if(!isExp) setStateText('ARCHIVO');
+   else setStateText($('result-view').hidden ? 'EN PROCESO' : 'COMPLETADO');
+ }
+ function setStateText(s) { $('visual-state').textContent=s; }
+ function showToast(message) {const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>{t.hidden=true;},2800);}
+ function updateUrl() {
+   const filled = data.questions.every(q=>letters.includes(answers[q.id]));
+   const hash=filled ? 'fragment='+data.questions.map(q=>answers[q.id]).join('') : '';
+   try {history.replaceState(null,'',location.pathname+location.search+(hash?'#'+hash:''));}catch(_e){}
+ }
+ function renderQuestion() {
+   $('result-view').hidden=true;$('questions-view').hidden=false;
+   const q=data.questions[index];
+   $('step-label').textContent=`PREGUNTA ${fmt(index+1)} / ${fmt(qCount)}`;
+   $('percent-label').textContent=Math.round((index+1)/qCount*100)+'%';
+   $('progressbar').setAttribute('aria-valuenow',index+1);
+   $('progress-fill').style.width=`${(index+1)/qCount*100}%`;
+   $('question-index').textContent=`${fmt(index+1)} — ${fmt(qCount)}`;
+   $('question-heading').textContent=q.text;
+   const choices=$('choices');choices.replaceChildren();
+   q.options.forEach((o,k)=>{
+     const b=el('button','choice');b.type='button';b.setAttribute('aria-pressed',String(answers[q.id]===o.id));
+     if(answers[q.id]===o.id)b.classList.add('selected');
+     b.append(el('span','choice-code',fmt(k+1)),el('span','choice-text',o.text),el('span','choice-arrow',answers[q.id]===o.id?'●':'↗'));
+     b.addEventListener('click',()=>{
+       answers[q.id]=o.id;
+       [...choices.children].forEach((node,j)=>{
+         const active=j===k;node.classList.toggle('selected',active);
+         node.setAttribute('aria-pressed',String(active));
+         node.querySelector('.choice-arrow').textContent=active?'●':'↗';
+       });
+       $('next-btn').disabled=false;
+       b.classList.remove('chosen-now');void b.offsetWidth;b.classList.add('chosen-now');
+     });
+     choices.append(b);
+   });
+   $('back-btn').disabled=index===0;
+   $('next-btn').disabled=!answers[q.id];
+   $('next-btn').firstChild.textContent=index===qCount-1?'VER MI FRAGMENTO ':'CONTINUAR ';
+   setStateText('EN PROCESO');
+   const qwrap=document.querySelector('.question-wrap');qwrap.classList.remove('changing');void qwrap.offsetWidth;qwrap.classList.add('changing');
+ }
+ function spotifySearch(title) {
+   const query='Neo Toxic '+title;
+   return 'https://open.spotify.com/search/'+encodeURIComponent(query);
+ }
+ function youtubeSearch(title) {return 'https://www.youtube.com/results?search_query='+encodeURIComponent('Neo Toxic '+title);}
+ function renderResult(result) {
+   lastResult=result;
+   $('questions-view').hidden=true;$('result-view').hidden=false;
+   setStateText('COMPLETADO');
+   const list=$('playlist');list.replaceChildren();
+   result.playlist.forEach((item,i)=>{
+     const row=el('article','track');row.append(el('div','track-no',fmt(i+1)));
+     const info=el('div','track-main');
+     info.append(el('div','track-title',item.title),el('div','track-release',item.release+' · '+item.variant));
+     info.append(el('p','track-reason',item.reason));
+     const right=el('div','track-right');
+     const score=el('span','affinity');score.append(el('strong',null,`${item.compatibility}%`),document.createTextNode(' AFINIDAD'));
+     const media=mediaFor(item);
+     const links=el('div','track-links');
+     const spotify=el('a',null,'SPOTIFY ↗');spotify.href=validHttpUrl(media.spotify,'spotify.com') || spotifySearch(item.title);spotify.target='_blank';spotify.rel='noopener noreferrer';spotify.title=validHttpUrl(media.spotify,'spotify.com')?'Abrir el lanzamiento oficial en Spotify':'Buscar esta canción en Spotify';
+     const youtube=el('a',null,'YOUTUBE ↗');youtube.href=(youtubeId(media.youtube) && validHttpUrl(media.youtube)) || youtubeSearch(item.title);youtube.target='_blank';youtube.rel='noopener noreferrer';youtube.title=youtubeId(media.youtube)?'Abrir el video oficial en YouTube':'Buscar esta canción en YouTube';
+     links.append(spotify,youtube);right.append(score,links);
+     if(spotifyEmbedUrl(media.spotifyEmbed)||youtubeId(media.youtube)){
+       const label=spotifyEmbedUrl(media.spotifyEmbed)?'▶ ESCUCHAR EN SPOTIFY':'▶ VER PREVIEW';
+       const preview=el('button','preview-toggle',label);
+       preview.type='button';preview.dataset.label=label;preview.setAttribute('aria-expanded','false');
+       preview.addEventListener('click',()=>showPreview(preview,row,media,item.title));info.append(preview);
+     }
+     row.append(info,right);list.append(row);
+   });
+   updateUrl();
+ }
+ function goNext() {
+   const q=data.questions[index];if(!answers[q.id])return;
+   if(index===qCount-1) {
+      try {renderResult(engine.recommend({...answers}));} catch(err) {showToast(err.message||'Error al calcular el fragmento.');}
+   } else {index++;renderQuestion();}
+ }
+ function reset() {Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;updateUrl();renderQuestion();}
+ $('next-btn').addEventListener('click',goNext);
+ $('about-open-btn').addEventListener('click',()=>switchPanel(currentPanel==='about' ? 'experience' : 'about'));
+ $('about-close-btn').addEventListener('click',()=>switchPanel('experience'));
+ $('back-btn').addEventListener('click',()=>{if(index>0){index--;renderQuestion();}});
+ $('repeat-btn').addEventListener('click',reset);
+ $('copy-btn').textContent = location.protocol==='file:' ? 'COPIAR TRACKLIST ↗' : 'COPIAR ENLACE ↗';
+ $('copy-btn').addEventListener('click', async ()=>{
+   const local=location.protocol==='file:';
+   const text=local && lastResult ? 'FRAGMENT_07 — '+lastResult.headline+'\n'+lastResult.playlist.map(t=>fmt(t.position)+'. '+t.title+' — '+t.release).join('\n')+'\n'+lastResult.closing : location.href;
+   const msg=local ? 'Tracklist copiada. El enlace público estará disponible al publicar la web.' : 'Enlace copiado: contiene las 7 respuestas.';
+   try { if(navigator.clipboard?.writeText) {await navigator.clipboard.writeText(text);showToast(msg);return;}}catch(_e){}
+   const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let success=false;try{success=document.execCommand('copy')}catch(_e){}t.remove();
+   if(success)showToast(msg);else prompt('Copiá este contenido:',text);
+ });
+ $('download-btn').addEventListener('click',()=>{
+    if(!lastResult)return;
+    const r=lastResult;
+    const lines=['FRAGMENT_07 — NEO TOXIC',r.headline,r.subtitle,'',...r.playlist.map(t=>`${fmt(t.position)}. ${t.title} — ${t.release} (${t.compatibility}% de afinidad)
+    ${t.reason}`),'',r.closing,'','La afinidad es una coincidencia musical estimada, no un diagnóstico.'];
+    const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=el('a');link.href=url;link.download='mi_fragmento_07.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ });
+ setupArtist();
+ switchPanel('experience');
+ // Enlace #fragment=abcdefg permite abrir directamente una recomendación compartida.
+ const matched=location.hash.match(/^#fragment=([abcd]{7})$/);
+ if(matched) {
+    data.questions.forEach((q,i)=>{answers[q.id]=matched[1][i];});
+    try {renderResult(engine.recommend({...answers}));}catch(err){reset();}
+ } else {renderQuestion();}
+})();

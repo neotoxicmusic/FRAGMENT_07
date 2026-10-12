@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d0d0f" />
+  <meta name="description" content="FRAGMENT_07: experiencia musical interactiva de Neo Toxic." />
+  <title>FRAGMENT_07 — Neo Toxic</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+  <script defer src="configuracion.js"></script>
+  <script defer src="catalogo.js"></script>
+  <script defer src="motor-web.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell scanlines">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="FRAGMENT_07 — Inicio">
+        <span class="brand-mark">F<span class="accent">_</span>07</span>
+        <span class="brand-line">FRAGMENT_07 <small>NEO TOXIC / EXPERIENCIA INTERACTIVA</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="topbar-rect about-open-btn" id="about-open-btn" type="button" aria-expanded="false" aria-controls="about-panel">ACERCA DE</button>
+        <a class="topbar-rect artist-link" id="artist-link" href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer" aria-label="Neo Toxic, visitar perfil artístico">
+          <img id="artist-logo" class="artist-logo" alt="Logo de Neo Toxic" hidden />
+          <span class="topbar-artist">NEO TOXIC</span>
+          <span class="red-square" aria-hidden="true"></span>
+        </a>
+      </div>
+    </header>
+    <main class="main-layout">
+      <aside class="visual-pane" aria-label="Identidad visual de FRAGMENT_07">
+        <div class="visual-top"><span>ESTADO: <b id="visual-state">EN PROCESO</b></span><span class="micro-symbol">◆</span></div>
+        <div class="visual-frame retro-grid ascii-frame">
+          <div class="ascii-scene" aria-hidden="true">
+<pre class="ascii-detail detail-screen-1">
+┌──────────┐
+│ SYS_07   │
+│ 011001   │
+└──────────┘
+</pre>
+<pre class="ascii-detail detail-screen-2">
+┌──────┐
+│ RUN  │
+│ ███  │
+└──────┘
+</pre>
+<pre class="ascii-detail detail-computer">
+  _________
+ |  CRT07 |
+ | [____] |
+ |________|
+    ||||
+  __||||__
+</pre>
+<pre class="ascii-detail detail-cable">
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+</pre>
+<div class="ascii-usb ascii-main ascii-image-wrap">
+  <img class="ascii-render-image" src="assets/usb_ascii_render.png" alt="USB SCII DELUXE en estilo ASCII retro" />
+</div>
+            <div class="scene-glow scene-glow-1"></div>
+            <div class="scene-glow scene-glow-2"></div>
+            <div class="scene-label scene-label-main">FRAGMENT_07</div>
+            <div class="scene-label scene-label-sub">ASCII USB / DEVICE MAP</div>
+          </div>
+        </div>
+        <div class="visual-bottom">
+          <div class="massive-number">07<span>_</span></div>
+          <div class="visual-footnote">ASCII USB INTERFACE<br/>CINCO CANCIONES / SIETE RESPUESTAS</div>
+        </div>
+      </aside>
+      <section class="content-pane" id="experience" aria-live="polite">
+        <div id="experience-panel" class="panel-view active" role="tabpanel" aria-labelledby="about-open-btn">
+          <div id="questions-view" class="screen">
+            <div class="section-caption"><span class="eyebrow">01 / EXPERIENCIA</span></div>
+            <div class="progress-top"><span id="step-label">PREGUNTA 01 / 07</span><span id="percent-label">14%</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progressbar"><span class="progress-fill" id="progress-fill"></span></div>
+            <div class="question-wrap"><p class="question-index" id="question-index">01 — 07</p><h1 class="question-heading" id="question-heading">...</h1><p class="question-prompt">ELEGÍ LA RESPUESTA QUE MÁS TE REPRESENTE EN ESTE MOMENTO.</p><div class="choices" id="choices" role="group" aria-label="Opciones de respuesta"></div></div>
+            <div class="question-actions"><button class="text-btn" id="back-btn" type="button">← VOLVER</button><button class="primary-btn" id="next-btn" type="button" disabled>CONTINUAR <span aria-hidden="true">↗</span></button></div>
+            <p class="privacy-note">Tus respuestas se procesan en este dispositivo. No hay registro, cuenta ni diagnóstico.</p>
+          </div>
+          <div id="result-view" class="screen" hidden>
+            <div class="section-caption"><span class="eyebrow">02 / RESULTADO</span><span class="series">PROCESO COMPLETADO_</span></div>
+            <div class="result-intro"><p class="result-kicker">07 / 07 — PROCESO COMPLETADO</p><h1>Aquí está tu<br /><em>fragmento.</em></h1><p class="result-lead">Cinco canciones. Una forma de escuchar lo que elegiste.</p></div>
+            <div class="result-stats"><span id="result-mode">TU SELECCIÓN / 05 TRACKS</span><span class="result-bullet">● <span>RECOMENDACIÓN PERSONALIZADA</span></span></div>
+            <div class="playlist" id="playlist"></div>
+            <div class="result-footer"><strong>ESTE FRAGMENTO ES TUYO.</strong><p>Las coincidencias se calculan a partir de tus elecciones y los perfiles musicales de Neo Toxic; no describen tu personalidad ni tu salud emocional.</p></div>
+            <div class="result-actions"><button class="primary-btn" id="repeat-btn" type="button">VOLVER A EMPEZAR <span>↗</span></button><button class="secondary-btn" id="copy-btn" type="button">COPIAR ENLACE <span>↗</span></button><button class="secondary-btn" id="download-btn" type="button">GUARDAR COMO TXT <span>↓</span></button></div>
+          </div>
+        </div>
+        <div id="about-panel" class="panel-view" role="tabpanel" aria-labelledby="about-open-btn" hidden>
+          <div class="screen about-screen">
+            <div class="section-caption"><span class="eyebrow">03 / ACERCA DE</span><span class="series">CONTEXTO_</span></div>
+            <div class="about-wrap">
+              <p class="question-index">ARCHIVO / ORIGEN</p>
+              <h1 class="about-title">FRAGMENT_07</h1>
+              <pre class="about-ascii">[USB_ARCHIVE::FRAGMENT_07]
+> CUSTOM_FRAGMENT / NEO_TOXIC / CRISIS_MEMORY</pre>
+              <div class="about-copy">
+                <p>FRAGMENT_07 nace como una simple idea en 2021, durante el lanzamiento del álbum "Séptima Crisis", del DJ y productor Neo Toxic, buscando esta idea de crear "playlists o álbumes personalizados".</p>
+                <p>Esta experiencia incluye contenido de Séptima Crisis, SC II (Séptima Crisis II) y su más reciente trabajo CAOS Y ALIVIO, además de tres singles versión CLUB del mismo álbum. También dispone de la versión DELUXE de SC II y de los EPs titulados "PRE &amp; POST CRISIS", capítulo 1, 2 y 3.</p>
+                <p>Esto no es un test psicológico ni una encuesta. Se forma un perfil personalizado según las preguntas respondidas; no hay respuestas erróneas ni correctas. Todo busca formar un fragmento propio para tus oídos.</p>
+              </div>
+              <div class="credits-box">
+                <h2>CRÉDITOS</h2>
+                <p><strong>Dan74k</strong> (dibujos originales de la era Crisis)</p>
+                <p><strong>Jahse</strong> (productor)</p>
+                <p><strong>Kaion, Charly V, Luca Galarza, Leila Caminos, bbymarzo</strong> (cantantes y compositores)</p>
+              </div>
+              <div class="about-actions"><button class="secondary-btn" id="about-close-btn" type="button">VOLVER A LA EXPERIENCIA <span>↗</span></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© NEO TOXIC — FRAGMENT_07</span><span>UNA EXPERIENCIA MUSICAL, NO UN TEST PSICOLÓGICO</span><a href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer">NEO TOXIC ↗</a></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
