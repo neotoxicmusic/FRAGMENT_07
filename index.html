@@ -34,7 +34,7 @@
     </header>
     <main class="main-layout">
       <aside class="visual-pane" aria-label="Identidad visual de FRAGMENT_07">
-        <div class="visual-top"><span>ESTADO: <b id="visual-state">EN PROCESO</b></span><span class="micro-symbol">◆</span></div>
+        <div class="visual-top" aria-hidden="true"><span>F_07 / DISPOSITIVO</span><span class="micro-symbol">◆</span><span id="visual-state" hidden>EN PROCESO</span></div>
         <div class="visual-frame retro-grid ascii-frame">
           <div class="ascii-scene" aria-hidden="true">
 <pre class="ascii-detail detail-screen-1">
@@ -65,24 +65,27 @@
 </div>
             <div class="scene-glow scene-glow-1"></div>
             <div class="scene-glow scene-glow-2"></div>
-            <div class="scene-label scene-label-main">FRAGMENT_07</div>
-            <div class="scene-label scene-label-sub">ASCII USB / DEVICE MAP</div>
           </div>
         </div>
         <div class="visual-bottom">
           <div class="massive-number">07<span>_</span></div>
-          <div class="visual-footnote">ASCII USB INTERFACE<br/>CINCO CANCIONES / SIETE RESPUESTAS</div>
         </div>
       </aside>
       <section class="content-pane" id="experience" aria-live="polite">
-        <div id="experience-panel" class="panel-view active" role="tabpanel" aria-labelledby="about-open-btn">
-          <div id="questions-view" class="screen">
+        <div id="experience-panel" class="panel-view active" role="region" aria-label="Experiencia musical">
+          <div id="intro-view" class="screen intro-screen">
+            <p class="intro-kicker">NEO TOXIC PRESENTA</p>
+            <h1 class="intro-title">FRAGMENT<span class="accent">_</span>07</h1>
+            <p class="intro-description">Un fragmento musical construido a partir de tus elecciones.</p>
+            <button class="primary-btn intro-start" id="start-btn" type="button">EMPEZAR <span aria-hidden="true">↗</span></button>
+            <span class="intro-index" aria-hidden="true">[ 07 / F_07 ]</span>
+          </div>
+          <div id="questions-view" class="screen" hidden>
             <div class="section-caption"><span class="eyebrow">01 / EXPERIENCIA</span></div>
             <div class="progress-top"><span id="step-label">PREGUNTA 01 / 07</span><span id="percent-label">14%</span></div>
             <div class="progress-track" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progressbar"><span class="progress-fill" id="progress-fill"></span></div>
             <div class="question-wrap"><p class="question-index" id="question-index">01 — 07</p><h1 class="question-heading" id="question-heading">...</h1><p class="question-prompt">ELEGÍ LA RESPUESTA QUE MÁS TE REPRESENTE EN ESTE MOMENTO.</p><div class="choices" id="choices" role="group" aria-label="Opciones de respuesta"></div></div>
             <div class="question-actions"><button class="text-btn" id="back-btn" type="button">← VOLVER</button><button class="primary-btn" id="next-btn" type="button" disabled>CONTINUAR <span aria-hidden="true">↗</span></button></div>
-            <p class="privacy-note">Tus respuestas se procesan en este dispositivo. No hay registro, cuenta ni diagnóstico.</p>
           </div>
           <div id="result-view" class="screen" hidden>
             <div class="section-caption"><span class="eyebrow">02 / RESULTADO</span><span class="series">PROCESO COMPLETADO_</span></div>
@@ -118,7 +121,7 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer"><span>© NEO TOXIC — FRAGMENT_07</span><span>UNA EXPERIENCIA MUSICAL, NO UN TEST PSICOLÓGICO</span><a href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer">NEO TOXIC ↗</a></footer>
+    <footer class="site-footer"><span>© NEO TOXIC — FRAGMENT_07</span><a href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer">NEO TOXIC ↗</a></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

@@ -386,3 +386,124 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .ascii-render-image{display:block;max-width:92%;width:92%;height:auto;image-rendering:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.04));}
 @media(max-width:900px){.ascii-render-image{max-width:96%;width:96%;}}
 @media(max-width:760px){.ascii-render-image{max-width:100%;width:100%;}}
+
+/* FRAGMENT_07 v0.7 — revisión de experiencia, sin cambiar la versión */
+/* Separación por aire y ritmo, en lugar de divisores visibles. */
+.topbar{border-bottom:0;min-height:80px}
+.brand-line{border-left:0;padding-left:0}
+.brand-line small{display:none}
+.main-layout{min-height:0;grid-template-columns:minmax(340px,.95fr) minmax(425px,1.05fr)}
+.visual-pane{border-right:0;padding:22px 23px 18px 0}
+.visual-top{display:none}
+.visual-frame{border:0;box-shadow:none;background:transparent;margin:8px 0 4px;padding:0;min-height:320px;overflow:hidden}
+.retro-grid::before{opacity:.11}
+.visual-bottom{border-top:0;padding:0 0 6px}
+.massive-number{font-size:clamp(72px,8vw,108px)}
+.content-pane{padding:24px clamp(20px,3.5vw,56px) 28px;background:transparent}
+.section-caption{border-bottom:0;padding-bottom:12px}
+.progress-top{margin-top:15px;font-size:9px}
+.progress-track{border:0;height:3px;margin-top:9px;box-shadow:none}
+.question-wrap{flex:1;padding-top:clamp(20px,3vh,38px)}
+.question-index{font-size:9px;margin-bottom:12px}
+.question-heading{font-size:clamp(20px,2.05vw,32px);line-height:1.45}
+.question-prompt{font-size:8px;margin:20px 0 16px;line-height:1.65}
+.choices{gap:8px}
+.choice{min-height:54px;padding:10px 13px;grid-template-columns:29px minmax(0,1fr) 18px;gap:9px}
+.choice-code{font-size:10px}
+.choice-text{font-size:clamp(17px,1.35vw,21px);line-height:1.22}
+.choice-arrow{font-size:12px}
+.question-actions{padding-top:16px}
+.primary-btn,.secondary-btn{min-height:46px;padding:12px 15px;font-size:9px}
+.text-btn{font-size:9px;padding:12px 4px}
+.result-stats{border:0;padding:12px 0}
+.track{border:0;padding:17px 0}
+.track+.track{margin-top:4px}
+.site-footer{border-top:0;padding:13px 0 18px}
+
+/* Portada: un único llamado a la acción antes de las siete preguntas. */
+.intro-screen{min-height:clamp(470px,70vh,670px);align-items:flex-start;justify-content:center;padding:22px 0 56px;position:relative}
+.intro-kicker,.intro-index{font:8px/1.7 var(--display);letter-spacing:.15em;color:var(--soft)}
+.intro-kicker{margin:0 0 25px;color:var(--muted)}
+.intro-title{font:clamp(29px,3.8vw,60px)/1.5 var(--display);letter-spacing:-.02em;color:#fff;margin:0;overflow-wrap:anywhere}
+.intro-description{font:clamp(19px,1.8vw,26px)/1.3 var(--body);margin:28px 0 28px;color:var(--muted);max-width:430px}
+.intro-start{min-height:53px;min-width:194px;font-size:10px}
+.intro-index{position:absolute;bottom:31px;left:0}
+
+/* La pregunta sale con un fade breve antes de presentar la siguiente. */
+#questions-view.is-exiting,#intro-view.is-exiting{animation:fastQuestionFadeOut .16s ease-in both;pointer-events:none}
+@keyframes fastQuestionFadeOut{from{opacity:1}to{opacity:0}}
+.question-wrap.changing .question-index,.question-wrap.changing .question-heading,.question-wrap.changing .question-prompt{animation:questionIn .19s both}
+.question-wrap.changing .question-heading{animation-delay:.015s}
+.question-wrap.changing .question-prompt{animation-delay:.025s}
+.question-wrap.changing .choices{animation:questionIn .20s .025s both}
+@keyframes questionIn{from{opacity:0;transform:translateX(13px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:1200px){
+ .visual-pane{padding-right:20px}
+ .content-pane{padding:22px 20px 30px}
+ .question-heading{font-size:clamp(19px,2.25vw,29px)}
+ .intro-title{font-size:clamp(27px,3.8vw,50px)}
+}
+@media(max-width:900px){
+ .main-layout{grid-template-columns:1fr}
+ .visual-pane{border-bottom:0;padding:12px 0 2px}
+ .visual-frame{min-height:235px;margin:0}
+ .ascii-scene{min-height:270px}
+ .visual-bottom{display:none}
+ .content-pane{padding:22px 8px 28px}
+ .intro-screen{min-height:345px;padding:20px 0 50px}
+ .intro-title{font-size:clamp(26px,6vw,46px)}
+ .question-heading{font-size:clamp(21px,3.2vw,27px)}
+}
+@media(max-width:760px){
+ .topbar{min-height:64px}
+ .brand-line{padding-left:0;font-size:8px}
+ .ascii-scene{min-height:210px}
+ .visual-frame{min-height:205px;padding:0}
+ .content-pane{padding:18px 2px 25px}
+ .section-caption{padding-bottom:8px}
+ .progress-top{margin-top:10px;font-size:8px}
+ .question-wrap{padding-top:23px}
+ .question-heading{font-size:clamp(18px,5.3vw,23px);line-height:1.5}
+ .question-prompt{font-size:7px;margin:17px 0 13px}
+ .choices{gap:7px}
+ .choice{grid-template-columns:24px 1fr 16px;min-height:52px;padding:10px 10px;gap:8px}
+ .choice-text{font-size:16px;line-height:1.18}
+ .choice-code{font-size:8px}
+ .question-actions{padding-top:13px}
+ .intro-screen{min-height:320px;padding:16px 0 50px}
+ .intro-title{font-size:clamp(23px,6vw,32px)}
+ .intro-description{font-size:19px;margin:22px 0}
+ .intro-start{min-width:170px;font-size:8px}
+ .intro-index{font-size:7px;bottom:13px}
+ .site-footer{padding:12px 0 16px}
+}
+@media(max-width:520px){
+ .topbar{flex-wrap:wrap;gap:10px;padding:14px 0 7px}
+ .brand{width:100%}
+ .topbar-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .topbar-rect,.artist-link{min-width:0!important;max-width:none!important;width:100%!important;flex-basis:auto!important;min-height:42px}
+ .brand-mark{font-size:19px}
+ .ascii-scene{min-height:185px}
+ .visual-frame{min-height:185px}
+ .detail-screen-1,.detail-screen-2{font-size:5px}
+ .detail-computer{font-size:5px}
+}
+
+/* FRAGMENT_07 v0.7 — corrección de fades: entrada visible en cada avance. */
+#intro-view.is-exiting,
+#questions-view.is-exiting{
+  animation:fragmentFadeOut .24s ease-in both;
+  pointer-events:none;
+}
+#questions-view.is-entering{
+  animation:fragmentFadeIn .24s ease-out both;
+}
+@keyframes fragmentFadeOut{
+  from {opacity:1; transform:translateX(0)}
+  to {opacity:0; transform:translateX(-9px)}
+}
+@keyframes fragmentFadeIn{
+  from {opacity:0; transform:translateX(9px)}
+  to {opacity:1; transform:translateX(0)}
+}

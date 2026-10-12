@@ -10,6 +10,7 @@
  const answers = {};
  let index = 0;
  let lastResult = null;
+ let transitioning = false;
  const $ = id => document.getElementById(id);
  const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
  const escapeAttr = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -107,7 +108,8 @@
    try {history.replaceState(null,'',location.pathname+location.search+(hash?'#'+hash:''));}catch(_e){}
  }
  function renderQuestion() {
-   $('result-view').hidden=true;$('questions-view').hidden=false;
+   $('intro-view').hidden=true;$('result-view').hidden=true;$('questions-view').hidden=false;
+   $('questions-view').classList.remove('is-exiting','is-entering');
    const q=data.questions[index];
    $('step-label').textContent=`PREGUNTA ${fmt(index+1)} / ${fmt(qCount)}`;
    $('percent-label').textContent=Math.round((index+1)/qCount*100)+'%';
@@ -137,6 +139,11 @@
    $('next-btn').firstChild.textContent=index===qCount-1?'VER MI FRAGMENTO ':'CONTINUAR ';
    setStateText('EN PROCESO');
    const qwrap=document.querySelector('.question-wrap');qwrap.classList.remove('changing');void qwrap.offsetWidth;qwrap.classList.add('changing');
+   // Fade de entrada explícito después de cambiar el contenido; así no depende de la animación inicial .screen.
+   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+     void $('questions-view').offsetWidth;
+     $('questions-view').classList.add('is-entering');
+   }
  }
  function spotifySearch(title) {
    const query='Neo Toxic '+title;
@@ -145,7 +152,7 @@
  function youtubeSearch(title) {return 'https://www.youtube.com/results?search_query='+encodeURIComponent('Neo Toxic '+title);}
  function renderResult(result) {
    lastResult=result;
-   $('questions-view').hidden=true;$('result-view').hidden=false;
+   $('intro-view').hidden=true;$('questions-view').hidden=true;$('result-view').hidden=false;
    setStateText('COMPLETADO');
    const list=$('playlist');list.replaceChildren();
    result.playlist.forEach((item,i)=>{
@@ -170,17 +177,42 @@
    });
    updateUrl();
  }
- function goNext() {
-   const q=data.questions[index];if(!answers[q.id])return;
-   if(index===qCount-1) {
-      try {renderResult(engine.recommend({...answers}));} catch(err) {showToast(err.message||'Error al calcular el fragmento.');}
-   } else {index++;renderQuestion();}
+ function showIntro() {
+   $('questions-view').hidden=true;$('result-view').hidden=true;$('intro-view').hidden=false;
+   $('intro-view').classList.remove('is-exiting');
+   setStateText('LISTO');
  }
- function reset() {Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;updateUrl();renderQuestion();}
+ function startQuiz() {
+   if(transitioning)return;
+   $('intro-view').classList.add('is-exiting');
+   const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240;
+   transitioning=true;
+   setTimeout(()=>{renderQuestion();transitioning=false;},delay);
+ }
+ function goNext() {
+   const q=data.questions[index];if(!answers[q.id]||transitioning)return;
+   transitioning=true;
+   $('next-btn').disabled=true;
+   $('questions-view').classList.remove('is-entering');
+   $('questions-view').classList.add('is-exiting');
+   const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240;
+   setTimeout(()=>{
+     if(index===qCount-1) {
+        try {renderResult(engine.recommend({...answers}));} catch(err) {
+          $('questions-view').classList.remove('is-exiting');
+          $('next-btn').disabled=false;
+          showToast(err.message||'Error al calcular el fragmento.');
+        }
+     } else {index++;renderQuestion();}
+     transitioning=false;
+   },delay);
+ }
+ function reset() {Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;transitioning=false;updateUrl();showIntro();}
+ $('start-btn').addEventListener('click',startQuiz);
  $('next-btn').addEventListener('click',goNext);
  $('about-open-btn').addEventListener('click',()=>switchPanel(currentPanel==='about' ? 'experience' : 'about'));
  $('about-close-btn').addEventListener('click',()=>switchPanel('experience'));
- $('back-btn').addEventListener('click',()=>{if(index>0){index--;renderQuestion();}});
+ $('back-btn').addEventListener('click',()=>{if(!transitioning&&index>0){index--;renderQuestion();}});
  $('repeat-btn').addEventListener('click',reset);
  $('copy-btn').textContent = location.protocol==='file:' ? 'COPIAR TRACKLIST ↗' : 'COPIAR ENLACE ↗';
  $('copy-btn').addEventListener('click', async ()=>{
@@ -205,5 +237,5 @@
  if(matched) {
     data.questions.forEach((q,i)=>{answers[q.id]=matched[1][i];});
     try {renderResult(engine.recommend({...answers}));}catch(err){reset();}
- } else {renderQuestion();}
+ } else {showIntro();}
 })();
