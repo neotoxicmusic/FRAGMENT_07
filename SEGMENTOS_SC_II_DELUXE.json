@@ -1,0 +1,85 @@
+{
+  "video": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+  "source": "texto SC.txt del artista",
+  "scope": "solo continuous mix de FRAGMENT_07, no duraciones oficiales",
+  "segments": [
+    {
+      "track_id": "anti_icono_ii",
+      "title": "ANTI ICONO II",
+      "start_seconds": 0,
+      "end_seconds": 70,
+      "start": "00:00",
+      "end": "01:10"
+    },
+    {
+      "track_id": "imperfect_demo",
+      "title": "IMPERFECT DEMO",
+      "start_seconds": 204,
+      "end_seconds": 330,
+      "start": "03:24",
+      "end": "05:30"
+    },
+    {
+      "track_id": "offline_instrumental",
+      "title": "OFFLINE INSTRUMENTAL",
+      "start_seconds": 330,
+      "end_seconds": 495,
+      "start": "05:30",
+      "end": "08:15"
+    },
+    {
+      "track_id": "atlas_demo",
+      "title": "ATLAS DEMO",
+      "start_seconds": 495,
+      "end_seconds": 560,
+      "start": "08:15",
+      "end": "09:20"
+    },
+    {
+      "track_id": "mil_maneras_instrumental",
+      "title": "MIL MANERAS INSTRUMENTAL",
+      "start_seconds": 714,
+      "end_seconds": 839,
+      "start": "11:54",
+      "end": "13:59"
+    },
+    {
+      "track_id": "mil_maneras_neo_mix",
+      "title": "MIL MANERAS NEO TOXIC MIX",
+      "start_seconds": 839,
+      "end_seconds": 960,
+      "start": "13:59",
+      "end": "16:00"
+    },
+    {
+      "track_id": "paso_instrumental",
+      "title": "PASO INSTRUMENTAL",
+      "start_seconds": 960,
+      "end_seconds": 1147,
+      "start": "16:00",
+      "end": "19:07"
+    }
+  ],
+  "excluded_mix_segments": [
+    {
+      "track_id": "viernes_3323_demo",
+      "title": "VIERNES 3.3.23 DEMO",
+      "start_seconds": 70,
+      "end_seconds": 204,
+      "start": "01:10",
+      "end": "03:24",
+      "excluded_from_recommendations": true
+    },
+    {
+      "track_id": "aire_demo",
+      "title": "AIRE DEMO (versión SC II DELUXE, continuous mix)",
+      "start_seconds": 560,
+      "end_seconds": 714,
+      "start": "09:20",
+      "end": "11:54",
+      "excluded_from_recommendations": true,
+      "not_same_as": "aire",
+      "note": "No confundir con AIRE de SC II; duración exclusiva del continuous mix"
+    }
+  ]
+}

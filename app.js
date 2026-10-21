@@ -165,16 +165,25 @@
      const media=mediaFor(item);
      const links=el('div','track-links');
      const spotify=el('a',null,'SPOTIFY ↗');spotify.href=validHttpUrl(media.spotify,'spotify.com') || spotifySearch(item.title);spotify.target='_blank';spotify.rel='noopener noreferrer';spotify.title=validHttpUrl(media.spotify,'spotify.com')?'Abrir el lanzamiento oficial en Spotify':'Buscar esta canción en Spotify';
-     const youtube=el('a',null,'YOUTUBE ↗');youtube.href=(youtubeId(media.youtube) && validHttpUrl(media.youtube)) || youtubeSearch(item.title);youtube.target='_blank';youtube.rel='noopener noreferrer';youtube.title=youtubeId(media.youtube)?'Abrir el video oficial en YouTube':'Buscar esta canción en YouTube';
+     const youtube=el('a',null,'YOUTUBE ↗');
+     const youtubeExact=(youtubeId(media.youtube) && validHttpUrl(media.youtube)) || null;
+     const mixSegment=media.youtubeSegment;
+     youtube.href=youtubeExact && mixSegment && Number.isInteger(mixSegment.startSeconds) ? `${youtubeExact}&t=${mixSegment.startSeconds}s` : (youtubeExact || youtubeSearch(item.title));
+     youtube.target='_blank';youtube.rel='noopener noreferrer';
+     youtube.title=youtubeExact?(mixSegment?'Abrir el continuous mix desde el segmento de esta canción':'Abrir el video oficial en YouTube'):'Buscar esta canción en YouTube';
      links.append(spotify,youtube);right.append(score,links);
-     if(spotifyEmbedUrl(media.spotifyEmbed)||youtubeId(media.youtube)){
-       const label=spotifyEmbedUrl(media.spotifyEmbed)?'▶ ESCUCHAR EN SPOTIFY':'▶ VER PREVIEW';
-       const preview=el('button','preview-toggle',label);
-       preview.type='button';preview.dataset.label=label;preview.setAttribute('aria-expanded','false');
-       preview.addEventListener('click',()=>showPreview(preview,row,media,item.title));info.append(preview);
+     // Abrir el reproductor integrado solamente para enlaces oficiales confirmados.
+     const exactSpotify=typeof media.spotifyEmbed==='string' && spotifyEmbedUrl(media.spotifyEmbed);
+     const directTrack=validHttpUrl(media.spotify,'spotify.com') && /open\.spotify\.com\/track\/[a-zA-Z0-9]+/.test(media.spotify);
+     if(exactSpotify || directTrack || youtubeId(media.youtube)) {
+       const listen=el('button','preview-toggle','▶ ESCUCHAR AQUÍ');listen.type='button';
+       listen.addEventListener('click',()=>window.FRAGMENT07_PLAYER?.play(item.track_id));
+       info.append(listen);
      }
      row.append(info,right);list.append(row);
    });
+   window.FRAGMENT07_PLAYER?.render(result);
+   window.FRAGMENT07_EXPORT?.render(result);
    updateUrl();
  }
  function showIntro() {
@@ -207,7 +216,7 @@
      transitioning=false;
    },delay);
  }
- function reset() {Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;transitioning=false;updateUrl();showIntro();}
+ function reset() {window.FRAGMENT07_PLAYER?.reset();Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;transitioning=false;updateUrl();showIntro();}
  $('start-btn').addEventListener('click',startQuiz);
  $('next-btn').addEventListener('click',goNext);
  $('about-open-btn').addEventListener('click',()=>switchPanel(currentPanel==='about' ? 'experience' : 'about'));

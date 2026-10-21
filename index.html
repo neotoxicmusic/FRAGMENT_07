@@ -14,6 +14,8 @@
   <script defer src="configuracion.js"></script>
   <script defer src="catalogo.js"></script>
   <script defer src="motor-web.js"></script>
+  <script defer src="reproductor.js"></script>
+  <script defer src="playlist-export.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -91,7 +93,9 @@
             <div class="section-caption"><span class="eyebrow">02 / RESULTADO</span><span class="series">PROCESO COMPLETADO_</span></div>
             <div class="result-intro"><p class="result-kicker">07 / 07 — PROCESO COMPLETADO</p><h1>Aquí está tu<br /><em>fragmento.</em></h1><p class="result-lead">Cinco canciones. Una forma de escuchar lo que elegiste.</p></div>
             <div class="result-stats"><span id="result-mode">TU SELECCIÓN / 05 TRACKS</span><span class="result-bullet">● <span>RECOMENDACIÓN PERSONALIZADA</span></span></div>
+            <section id="reproductor" class="music-player" aria-label="Reproductor de tu fragmento"></section>
             <div class="playlist" id="playlist"></div>
+            <section id="playlist-export" class="playlist-export" aria-label="Guardar las cinco canciones como playlist"></section>
             <div class="result-footer"><strong>ESTE FRAGMENTO ES TUYO.</strong><p>Las coincidencias se calculan a partir de tus elecciones y los perfiles musicales de Neo Toxic; no describen tu personalidad ni tu salud emocional.</p></div>
             <div class="result-actions"><button class="primary-btn" id="repeat-btn" type="button">VOLVER A EMPEZAR <span>↗</span></button><button class="secondary-btn" id="copy-btn" type="button">COPIAR ENLACE <span>↗</span></button><button class="secondary-btn" id="download-btn" type="button">GUARDAR COMO TXT <span>↓</span></button></div>
           </div>

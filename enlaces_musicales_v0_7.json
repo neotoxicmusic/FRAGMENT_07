@@ -1,0 +1,321 @@
+{
+  "version": "0.7",
+  "source": "FRAGMENT07_v0_7_catalogo.xlsx",
+  "coverage": {
+    "spotify": 48,
+    "youtube": 48,
+    "youtube_individual": 41,
+    "youtube_continuous_mix": 7,
+    "youtube_missing": 0
+  },
+  "external_content_validation": "pending",
+  "tracks": {
+    "industrial": {
+      "spotify": "https://open.spotify.com/track/4FQqo68q27V0FNZl5tAjft",
+      "youtube": "https://www.youtube.com/watch?v=0mx8L6yC-3E",
+      "title": "INDUSTRIAL"
+    },
+    "corticoides_asm4": {
+      "spotify": "https://open.spotify.com/track/7LTgH16e1IBI8MFEDr8x0q",
+      "youtube": "https://www.youtube.com/watch?v=hDcWrZMPwS0",
+      "title": "Corticoides & ASM4"
+    },
+    "corticoides_asm4_edit": {
+      "spotify": "https://open.spotify.com/track/54pkL6bvnM2uZtUfC7FoH2",
+      "youtube": "https://www.youtube.com/watch?v=mZs2NGnqa3M",
+      "title": "Corticoides & ASM4 (Edit)"
+    },
+    "key": {
+      "spotify": "https://open.spotify.com/track/7EQ6qPlNepg1Nfa1DVjYt1",
+      "youtube": "https://www.youtube.com/watch?v=ezm--GPWgM0",
+      "title": "Key"
+    },
+    "resurgimiento": {
+      "spotify": "https://open.spotify.com/track/2pLjfq3fZFvxUxy1NmWGEU",
+      "youtube": "https://www.youtube.com/watch?v=7Fpu9smvBIY",
+      "title": "Resurgimiento"
+    },
+    "terapia": {
+      "spotify": "https://open.spotify.com/track/4as2sNwrmTax1La9NlORrM",
+      "youtube": "https://www.youtube.com/watch?v=KNZM66QffBM",
+      "title": "Terapia"
+    },
+    "escape": {
+      "spotify": "https://open.spotify.com/track/2Rnssf5EyiqD4DtQNbbZA5",
+      "youtube": "https://www.youtube.com/watch?v=SyFx9dJdnqM",
+      "title": "Escape"
+    },
+    "ending_ost": {
+      "spotify": "https://open.spotify.com/track/0aCD6E8oNgG2UT09R01isL",
+      "youtube": "https://www.youtube.com/watch?v=ZrJ7mS1mKro",
+      "title": "Ending OST"
+    },
+    "noisy": {
+      "spotify": "https://open.spotify.com/track/61oYmd8z0GqtAFthuGEwnu",
+      "youtube": "https://www.youtube.com/watch?v=Jq1mSkP1eZw",
+      "title": "Noisy"
+    },
+    "noisy_ii": {
+      "spotify": "https://open.spotify.com/track/4uWANpQvaFV40MwwRfSHbI",
+      "youtube": "https://www.youtube.com/watch?v=gBMw3vsAcVs",
+      "title": "Noisy II"
+    },
+    "incomprendido": {
+      "spotify": "https://open.spotify.com/track/10B30GXja5gcGiXjE2qe7X",
+      "youtube": "https://www.youtube.com/watch?v=PFadvCOFgfA",
+      "title": "Incomprendido (Master 2025)"
+    },
+    "incomprendido_ii": {
+      "spotify": "https://open.spotify.com/track/3syOVq2eYqqhVGEdT9Asih",
+      "youtube": "https://www.youtube.com/watch?v=MsPW0Jq3NjM",
+      "title": "Incomprendido II"
+    },
+    "intriga": {
+      "spotify": "https://open.spotify.com/track/3xUp4FMLPekFe2YcGcO1Nu",
+      "youtube": "https://www.youtube.com/watch?v=vz6DOW1SvSc",
+      "title": "Intriga"
+    },
+    "anti_icono": {
+      "spotify": "https://open.spotify.com/track/4ij64uFnitMGgNmkerLzyL",
+      "youtube": "https://www.youtube.com/watch?v=O7uscZeMsio",
+      "title": "Anti-Icono"
+    },
+    "viernes": {
+      "spotify": "https://open.spotify.com/track/0rw6WZTRzTD2sRp90qRoYE",
+      "youtube": "https://www.youtube.com/watch?v=VHiio9VhjZk",
+      "title": "Viernes"
+    },
+    "viernes_club": {
+      "spotify": "https://open.spotify.com/track/53EdkxLyaTi7uy6aqgWXqi",
+      "youtube": "https://www.youtube.com/watch?v=1JHd6CTQnk8",
+      "title": "Viernes (Club Mix)"
+    },
+    "after_just_cry": {
+      "spotify": "https://open.spotify.com/track/07t1u91EmoyLO7risfv97x",
+      "youtube": "https://www.youtube.com/watch?v=PUEpUL72l4M",
+      "title": "After (Just Cry)"
+    },
+    "after_club": {
+      "spotify": "https://open.spotify.com/track/1nTwxRuzPifmO5SyvsbHJa",
+      "youtube": "https://www.youtube.com/watch?v=joWRlSccvFU",
+      "title": "After (Club Mix)"
+    },
+    "imperfect": {
+      "spotify": "https://open.spotify.com/track/1zVigq6vJ4kO5KdPWEWnmm",
+      "youtube": "https://www.youtube.com/watch?v=ADE46tSbHsI",
+      "title": "Imperfect"
+    },
+    "energia_interludio": {
+      "spotify": "https://open.spotify.com/track/2BEPZiDqqHIEmSGHT33yGu",
+      "youtube": "https://www.youtube.com/watch?v=kxb5ubxdEMc",
+      "title": "Energía (Interludio)"
+    },
+    "offline": {
+      "spotify": "https://open.spotify.com/track/6RQCGlgyJf2vuBStpn1ABN",
+      "youtube": "https://www.youtube.com/watch?v=bXoXAE5WFaM",
+      "title": "OFFLINE"
+    },
+    "aire": {
+      "spotify": "https://open.spotify.com/track/4ruPdFVFeucZ6RGEl7TUa7",
+      "youtube": "https://www.youtube.com/watch?v=GAsUWeaaYoA",
+      "title": "AIRE"
+    },
+    "mil_maneras": {
+      "spotify": "https://open.spotify.com/track/69L6UOojjXZ4iGQUbLaRL6",
+      "youtube": "https://www.youtube.com/watch?v=PxCnc1SqJxI",
+      "title": "MIL MANERAS"
+    },
+    "paso_remix": {
+      "spotify": "https://open.spotify.com/track/51gQuUX0sjzZ9IeytbZNVb",
+      "youtube": "https://www.youtube.com/watch?v=huooo62jAy0",
+      "title": "PASO (Neo Toxic Remix)"
+    },
+    "imperfect_demo": {
+      "spotify": "https://open.spotify.com/track/69tAb9Z8gGAR9zHIPfaf8R",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 204,
+        "endSeconds": 330,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "IMPERFECT DEMO"
+    },
+    "offline_instrumental": {
+      "spotify": "https://open.spotify.com/track/22GPAiSpBrgWKDXKvAVtjO",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 330,
+        "endSeconds": 495,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "OFFLINE INSTRUMENTAL"
+    },
+    "atlas_demo": {
+      "spotify": "https://open.spotify.com/track/5VeUALzLdNhTpjn70MkWjG",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 495,
+        "endSeconds": 560,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "ATLAS DEMO"
+    },
+    "mil_maneras_instrumental": {
+      "spotify": "https://open.spotify.com/track/4WfGX7y0C6KRLFqIWSZhLp",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 714,
+        "endSeconds": 839,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "MIL MANERAS INSTRUMENTAL"
+    },
+    "mil_maneras_neo_mix": {
+      "spotify": "https://open.spotify.com/track/50i37vtd35INoXxWii5J7A",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 839,
+        "endSeconds": 960,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "MIL MANERAS (NEO TOXIC MIX)"
+    },
+    "paso_instrumental": {
+      "spotify": "https://open.spotify.com/track/5zOA9KdZp6Y5XEI2StUe2Q",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 960,
+        "endSeconds": 1147,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "PASO INSTRUMENTAL"
+    },
+    "anti_icono_ii": {
+      "spotify": "https://open.spotify.com/track/2tB1TFsB8sYy5CCPDsVJMU",
+      "youtube": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+      "youtubeSegment": {
+        "startSeconds": 0,
+        "endSeconds": 70,
+        "source": "sc_ii_deluxe_continuous_mix"
+      },
+      "title": "ANTI-ICONO II"
+    },
+    "soledad": {
+      "spotify": "https://open.spotify.com/track/6XsjZjF8ZCs9dic0Qdeg0Z",
+      "youtube": "https://www.youtube.com/watch?v=vgnC7E8BdSw",
+      "title": "Soledad"
+    },
+    "soledad_extended": {
+      "spotify": "https://open.spotify.com/track/2b0oyJUhPKaNAnoeHSInTS",
+      "youtube": "https://www.youtube.com/watch?v=d-BK6EnwtI0",
+      "title": "Soledad (Extended Mix)"
+    },
+    "infierno": {
+      "spotify": "https://open.spotify.com/track/0ZAfCxnHhHUq9XqlFyT8VA",
+      "youtube": "https://www.youtube.com/watch?v=ClAk0IwqAdQ",
+      "title": "Infierno"
+    },
+    "paraiso": {
+      "spotify": "https://open.spotify.com/track/7ymwOIfyaLEOrmmmWsqm6N",
+      "youtube": "https://www.youtube.com/watch?v=M-9TX5zgivU",
+      "title": "Paraíso"
+    },
+    "sano_y_salvo": {
+      "spotify": "https://open.spotify.com/track/22MVgauKeUshjxKjea8Y0F",
+      "youtube": "https://www.youtube.com/watch?v=trwGPW7ZToc",
+      "title": "SANO Y SALVO (Ft. Lei Caminos)"
+    },
+    "porcelain_album": {
+      "spotify": "https://open.spotify.com/track/1cGZEg8RYTK8GfyxFjA4lt",
+      "youtube": "https://www.youtube.com/watch?v=3htsJyDzTzM",
+      "title": "PORCELAIN"
+    },
+    "caos": {
+      "spotify": "https://open.spotify.com/track/5InuvR4bXdmHTUZVx0jFCV",
+      "youtube": "https://www.youtube.com/watch?v=lt5FBFn1IJo",
+      "title": "CAOS"
+    },
+    "texturas": {
+      "spotify": "https://open.spotify.com/track/47mPUd2iNHYWSMx8Mr8LtO",
+      "youtube": "https://www.youtube.com/watch?v=yL7HZJoKrRs",
+      "title": "TEXTURAS"
+    },
+    "alivio": {
+      "spotify": "https://open.spotify.com/track/1kkzyunjvH7PmVTa065ZnB",
+      "youtube": "https://www.youtube.com/watch?v=nXgoBZL3jw0",
+      "title": "ALIVIO"
+    },
+    "una_cruz_interludio": {
+      "spotify": "https://open.spotify.com/track/4MfVpfYjl1kh9Z12NC3Tgw",
+      "youtube": "https://www.youtube.com/watch?v=y1RRPWm-GFc",
+      "title": "UNA CRUZ (INTERLUDIO) (Ft. Kaion y Jahse)"
+    },
+    "no_puedo_escapar": {
+      "spotify": "https://open.spotify.com/track/5Oj7928kgawMGCDCIsiwBQ",
+      "youtube": "https://www.youtube.com/watch?v=WsxoJtN1vYg",
+      "title": "NO PUEDO ESCAPAR"
+    },
+    "atlas": {
+      "spotify": "https://open.spotify.com/track/4RnkXrCHpc8L4nmJdgxKZt",
+      "youtube": "https://www.youtube.com/watch?v=g6r4EXkGHfM",
+      "title": "ATLAS"
+    },
+    "no_estoy": {
+      "spotify": "https://open.spotify.com/track/0yvrLPr3lF9rq5xyGg7isc",
+      "youtube": "https://www.youtube.com/watch?v=q4EVNjetkZM",
+      "title": "NO ESTOY"
+    },
+    "caos_club": {
+      "spotify": "https://open.spotify.com/track/7mnLji6JWIwMT11Br91plN",
+      "youtube": "https://www.youtube.com/watch?v=Ri5ojRG4IXw",
+      "title": "CAOS (CLUB)"
+    },
+    "texturas_club": {
+      "spotify": "https://open.spotify.com/track/7fvZbj3q30pmOt7AJ3cIEy",
+      "youtube": "https://www.youtube.com/watch?v=FKS_fFbNt20",
+      "title": "TEXTURAS (CLUB)"
+    },
+    "alivio_club": {
+      "spotify": "https://open.spotify.com/track/3pabA5lfpWfC1eca2WF9wG",
+      "youtube": "https://www.youtube.com/watch?v=ygt7I6_Rmzc",
+      "title": "ALIVIO (CLUB)"
+    },
+    "porcelain_single": {
+      "spotify": "https://open.spotify.com/track/0DXVPcOaR7egBIC5ko3qCJ",
+      "youtube": "https://www.youtube.com/watch?v=1jQ9uROiW10",
+      "title": "PORCELAIN (Single)"
+    }
+  },
+  "continuous_mix": {
+    "source_url": "https://www.youtube.com/watch?v=l2mDTZnxITA",
+    "video_id": "l2mDTZnxITA",
+    "usage": "Exclusivo FRAGMENT_07 web; cortes del continuous mix, no tiempos de masters oficiales",
+    "overrides_only": [
+      "anti_icono_ii",
+      "imperfect_demo",
+      "offline_instrumental",
+      "atlas_demo",
+      "mil_maneras_instrumental",
+      "mil_maneras_neo_mix",
+      "paso_instrumental"
+    ],
+    "excluded_mix_segments": [
+      {
+        "track_id": "viernes_3323_demo",
+        "title": "VIERNES 3.3.23 DEMO",
+        "start_seconds": 70,
+        "end_seconds": 204,
+        "not_in_recommendations": true
+      },
+      {
+        "track_id": "aire_demo",
+        "title": "AIRE DEMO",
+        "start_seconds": 560,
+        "end_seconds": 714,
+        "not_in_recommendations": true,
+        "note": "Grabación demo en el continuous mix, distinta de la canción AIRE del catálogo activo"
+      }
+    ],
+    "note": "AIRE en el video de SC II DELUXE es AIRE DEMO; el track aire del catálogo activo conserva su enlace individual oficial. Timestamps solo para el mix."
+  }
+}
