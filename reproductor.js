@@ -88,6 +88,11 @@
    if(details)details.textContent=item.segment
      ?`Segmento del continuous mix: ${stamp(item.segment.startSeconds)}–${stamp(item.segment.endSeconds)}. No es la duración del máster oficial.`
      :'Video vinculado a la canción recomendada.';
+   const external=$('music-youtube-external');
+   if(external){
+     const time=item.segment?.startSeconds;
+     external.href=`https://www.youtube.com/watch?v=${item.id}${time!==undefined?`&t=${time}s`:''}`;
+   }
    highlightCurrent();
  }
  function ytParameters(item){return {videoId:item.id,startSeconds:item.segment?.startSeconds||0,...(item.segment?{endSeconds:item.segment.endSeconds}:{})};}
@@ -128,10 +133,22 @@
    ytQueue=queue;ytIndex=0;currentId=queue[0].track.track_id;
    const host=$('music-player-embed');
    const label=make('div','music-player-now');label.id='music-player-now';
-   const frame=make('div','music-youtube-frame');frame.id='f07-youtube-target';
+   const frame=make('iframe','music-youtube-frame');frame.id='f07-youtube-target';
+   frame.title='YouTube: reproducción del fragmento';
+   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   frame.setAttribute('allowfullscreen','');
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   const params=new URLSearchParams({enablejsapi:'1',playsinline:'1',rel:'0'});
+   if(['https:','http:'].includes(location.protocol))params.set('origin',location.origin);
+   if(queue[0].segment){params.set('start',String(queue[0].segment.startSeconds));params.set('end',String(queue[0].segment.endSeconds));}
+   frame.src=`https://www.youtube.com/embed/${queue[0].id}?${params}`;
    const detail=make('p','music-player-note');detail.id='music-player-segment';
-   const note=make('p','music-player-note','YouTube: reproducción secuencial. Las entradas de SC II DELUXE saltan al tramo correcto del mismo continuous mix. La reproducción automática del siguiente video puede depender del navegador.');
-   host.append(label,frame,detail,note);setCurrent(queue[0]);
+   const fallback=make('a','music-youtube-external','ABRIR EN YOUTUBE ↗');fallback.target='_blank';fallback.rel='noopener noreferrer';
+   fallback.id='music-youtube-external';
+   const note=make('p','music-player-note',location.protocol==='file:'
+     ?'Para reproducir dentro de la web, abrí FRAGMENT_07 desde Vercel o un servidor HTTP local. file:// puede provocar el error 153 de YouTube.'
+     :'YouTube: reproducción secuencial. Los timestamps del continuous mix se aplican solamente a esta web.');
+   host.append(label,frame,detail,fallback,note);setCurrent(queue[0]);
    try{
      const YT=await youtubeApi();
      if(thisRun!==runId)return; // switched platform or started another track while loading
@@ -150,7 +167,9 @@
          },
          onError:event=>{
            if(thisRun!==runId)return;
-           detail.textContent='YouTube no permite reproducir este video aquí (error '+event.data+'). Podés abrirlo en YouTube.';
+           detail.textContent=event.data===153
+             ?'Error 153: YouTube no recibió la identificación HTTP de esta página. Probá desde Vercel o abrí el video en YouTube.'
+             :'YouTube no permite reproducir este video aquí (error '+event.data+'). Podés abrirlo en YouTube.';
            // No saltar automáticamente: el usuario debe poder ver el error.
          }
        }

@@ -616,3 +616,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .random-mix-note,.random-unavailable{font:16px/1.3 var(--body);color:#aeb2bc;margin:12px 0 0}
 @media(max-width:850px){.random-players-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.fragment-card{padding:17px 13px}.card-kicker{font-size:8px}.card-heading{font-size:12px}.random-result{padding:16px 12px}.random-head h1{font-size:23px}.random-track-title{font-size:17px}.random-track-id{font-size:7px}.random-head-actions .primary-btn,.random-head-actions .secondary-btn{font-size:7px}.card-control{flex-basis:135px}}
+
+/* FRAGMENT_07 v0.7 — Ruleta minimalista de títulos. No modifica la identidad del USB. */
+.random-roulette-overlay[hidden]{display:none!important}
+.random-roulette-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(7,7,9,.77);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.random-roulette-center{width:min(100%,630px);text-align:center;min-width:0}
+.random-roulette-label{font:clamp(10px,1.4vw,14px)/1.7 var(--display);letter-spacing:.14em;color:#e8e8eb;margin-bottom:26px}
+.random-roulette-slot{display:flex;align-items:center;justify-content:center;min-height:110px;padding:21px 12px;
+  border-top:1px solid rgba(240,240,240,.27);border-bottom:1px solid rgba(240,240,240,.27)}
+.random-roulette-title{font:clamp(13px,2.2vw,24px)/1.7 var(--display);color:#fff;overflow-wrap:anywhere;text-transform:uppercase}
+.random-roulette-tick{animation:f07-roulette-tick .16s ease both}
+@keyframes f07-roulette-tick{from{opacity:.2;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+#random-next-btn:disabled{opacity:.65;cursor:wait}
+.music-youtube-external{display:inline-block;margin:13px 0 5px;text-decoration:none;color:#f6f6f6;border:1px solid #777;
+  padding:11px 13px;font:8px/1.5 var(--display)}
+.music-youtube-external:hover{border-color:var(--red);background:rgba(213,58,52,.12)}
+@media(max-width:760px){.random-roulette-label{font-size:9px}.random-roulette-slot{min-height:95px}.random-roulette-title{font-size:13px}.music-youtube-external{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.random-roulette-tick{animation:none}.random-roulette-overlay{backdrop-filter:none;-webkit-backdrop-filter:none}}

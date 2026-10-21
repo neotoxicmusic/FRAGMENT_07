@@ -9,6 +9,42 @@
   const label={melancolia:'MELANCOLÍA',ansiedad:'ANSIEDAD',intensidad:'INTENSIDAD',nostalgia:'NOSTALGIA',introspeccion:'INTROSPECCIÓN',esperanza:'ESPERANZA',vacio:'VACÍO EMOCIONAL'};
   let selected=null;
   let opened=false;
+  let spinning=false;
+  let spinTimer=null;
+  let spinToken=0;
+  let overlay=null;
+  let spinTitle=null;
+  const reducedMotion=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;
+  const hosted=()=>location.protocol==='https:'||location.protocol==='http:';
+  function ensureOverlay(){
+    if(overlay)return;
+    overlay=node('div','random-roulette-overlay');
+    overlay.hidden=true;
+    overlay.setAttribute('role','status');
+    overlay.setAttribute('aria-label','Seleccionando canción aleatoria');
+    overlay.setAttribute('aria-live','off');
+    const center=node('div','random-roulette-center');
+    const label=node('div','random-roulette-label','RANDOM FRAGMENT');
+    const slot=node('div','random-roulette-slot');
+    spinTitle=node('div','random-roulette-title','—');
+    slot.append(spinTitle);
+    center.append(label,slot);overlay.append(center);
+    document.body.append(overlay);
+  }
+  function showSpin(active){
+    ensureOverlay();
+    overlay.hidden=!active;
+    document.body.classList.toggle('random-is-spinning',active);
+    const button=$('random-next-btn');
+    if(button){button.disabled=active;button.setAttribute('aria-busy',String(active));}
+  }
+  function cancel(){
+    spinToken++;
+    if(spinTimer!==null){clearTimeout(spinTimer);spinTimer=null;}
+    spinning=false;
+    showSpin(false);
+    if(!selected)opened=false;
+  }
   const $=id=>document.getElementById(id);
   const node=(tag,cl,text)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(text!==undefined)n.textContent=text;return n;};
   const stamp=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
@@ -34,7 +70,7 @@
     const a=node('a','random-link',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
   function frame(src,title,cl,height){
-    const f=node('iframe',cl);f.src=src;f.title=title;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';
+    const f=node('iframe',cl);f.title=title;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.src=src;
     f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.setAttribute('allowfullscreen','');
     f.height=String(height);return f;
   }
@@ -68,8 +104,12 @@
     const youtube=node('section','random-provider');
     youtube.append(node('h3',null,'YOUTUBE / PREVIEW'));
     if(yId){
-      const extra=validSeg?`?start=${seg.startSeconds}&end=${seg.endSeconds}&rel=0&playsinline=1`:'?rel=0&playsinline=1';
-      youtube.append(frame('https://www.youtube-nocookie.com/embed/'+yId+extra,`YouTube: ${track.title}`,'random-youtube-iframe',240));
+      const params=new URLSearchParams({rel:'0',playsinline:'1'});
+      if(validSeg){params.set('start',String(seg.startSeconds));params.set('end',String(seg.endSeconds));}
+      if(hosted())params.set('origin',location.origin);
+      // YouTube exige HTTP Referer. No abrir el embed aislado o vía file://.
+      if(hosted())youtube.append(frame(`https://www.youtube.com/embed/${yId}?${params}`,`YouTube: ${track.title}`,'random-youtube-iframe',240));
+      else youtube.append(node('p','random-unavailable','La vista previa de YouTube requiere abrir FRAGMENT_07 desde Vercel o un servidor local.'));
       youtube.append(buttonLink('ABRIR EN YOUTUBE ↗',validSeg?`https://www.youtube.com/watch?v=${yId}&t=${seg.startSeconds}s`:media.youtube));
       if(validSeg)youtube.append(node('p','random-mix-note',`SC II DELUXE / CONTINUOUS MIX · ${stamp(seg.startSeconds)}–${stamp(seg.endSeconds)} · Este corte no corresponde a la duración oficial.`));
     }else youtube.append(node('p','random-unavailable','Este track aún no tiene video vinculado.'));
@@ -79,12 +119,47 @@
     if(window.crypto?.getRandomValues){const value=new Uint32Array(1);window.crypto.getRandomValues(value);return value[0]%max;}
     return Math.floor(Math.random()*max);
   }
-  function roll(){
-    if(!eligible.length)return;
+  function pick(){
     let next=eligible[indexRandom(eligible.length)];
-    if(eligible.length>1&&next.id===selected?.id){const at=eligible.findIndex(t=>t.id===next.id);next=eligible[(at+1+indexRandom(eligible.length-1))%eligible.length];}
-    render(next);
+    if(eligible.length>1&&next.id===selected?.id){
+      const alternatives=eligible.filter(t=>t.id!==selected.id);
+      next=alternatives[indexRandom(alternatives.length)];
+    }
+    return next;
+  }
+  function roll(){
+    if(!eligible.length||spinning)return;
+    const next=pick();
+    if(reducedMotion()){render(next);return;}
+    spinning=true;
+    const token=++spinToken;
+    showSpin(true);
+    const count=19;
+    let step=0;
+    function tick(){
+      if(token!==spinToken)return;
+      const shown=step===count-1?next:eligible[indexRandom(eligible.length)];
+      spinTitle.textContent=shown.title;
+      spinTitle.classList.remove('random-roulette-tick');
+      void spinTitle.offsetWidth;
+      spinTitle.classList.add('random-roulette-tick');
+      step++;
+      if(step<count){
+        const progress=step/(count-1);
+        const delay=Math.round(38+165*progress*progress);
+        spinTimer=setTimeout(tick,delay);
+      }else{
+        spinTimer=setTimeout(()=>{
+          if(token!==spinToken)return;
+          spinTimer=null;
+          render(next);
+          spinning=false;
+          showSpin(false);
+        },300);
+      }
+    }
+    tick();
   }
   function open(){if(!opened){opened=true;roll();}}
-  window.FRAGMENT07_RANDOM={open,roll,eligibleCount:eligible.length,getSelected:()=>selected,selectForTest:id=>{const track=eligible.find(t=>t.id===id);if(track)render(track);}};
+  window.FRAGMENT07_RANDOM={open,roll,cancel,eligibleCount:eligible.length,getSelected:()=>selected,selectForTest:id=>{cancel();const track=eligible.find(t=>t.id===id);if(track){opened=true;render(track);}}};
 })();

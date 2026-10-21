@@ -76,7 +76,9 @@
    }else{
      const s=Number.isInteger(media.previewStart)&&media.previewStart>=0?media.previewStart:0;
      const e=Number.isInteger(media.previewEnd)&&media.previewEnd>s?media.previewEnd:s+30;
-     frame.src=`https://www.youtube-nocookie.com/embed/${youtubeVideo}?start=${s}&end=${e}&rel=0`;
+     const params=new URLSearchParams({start:String(s),end:String(e),rel:'0'});
+     if(['https:','http:'].includes(location.protocol))params.set('origin',location.origin);
+     frame.src=`https://www.youtube.com/embed/${youtubeVideo}?${params}`;
      frame.title=`Vista previa de ${title}, desde YouTube`;
      wrap.append(frame,el('div','preview-caption','Fragmento de YouTube. La reproducción depende de la disponibilidad y los permisos del video.'));
    }
@@ -89,6 +91,7 @@
 
  let currentPanel = 'experience';
  function switchPanel(panel){
+   if(currentPanel==='random'&&panel!=='random')window.FRAGMENT07_RANDOM?.cancel();
    currentPanel=panel;
    const isExp=panel==='experience',isAbout=panel==='about',isRandom=panel==='random';
    const aboutBtn=$('about-open-btn'),randomBtn=$('random-open-btn');
