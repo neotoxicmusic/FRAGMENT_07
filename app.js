@@ -89,15 +89,18 @@
 
  let currentPanel = 'experience';
  function switchPanel(panel){
-   currentPanel = panel;
-   const aboutBtn=$('about-open-btn');
-   const expPanel=$('experience-panel'), aboutPanel=$('about-panel');
-   const isExp=panel==='experience';
-   aboutBtn.classList.toggle('active', !isExp);
-   aboutBtn.setAttribute('aria-expanded', String(!isExp));
-   expPanel.hidden=!isExp; aboutPanel.hidden=isExp;
-   expPanel.classList.toggle('active',isExp); aboutPanel.classList.toggle('active',!isExp);
-   if(!isExp) setStateText('ARCHIVO');
+   currentPanel=panel;
+   const isExp=panel==='experience',isAbout=panel==='about',isRandom=panel==='random';
+   const aboutBtn=$('about-open-btn'),randomBtn=$('random-open-btn');
+   aboutBtn.classList.toggle('active',isAbout);
+   randomBtn.classList.toggle('active',isRandom);
+   aboutBtn.setAttribute('aria-expanded',String(isAbout));
+   randomBtn.setAttribute('aria-expanded',String(isRandom));
+   for(const [name,id] of [['experience','experience-panel'],['about','about-panel'],['random','random-panel']]){
+     const view=$(id);view.hidden=name!==panel;view.classList.toggle('active',name===panel);
+   }
+   if(isRandom){setStateText('AZAR');window.FRAGMENT07_RANDOM?.open();}
+   else if(isAbout)setStateText('ARCHIVO');
    else setStateText($('result-view').hidden ? 'EN PROCESO' : 'COMPLETADO');
  }
  function setStateText(s) { $('visual-state').textContent=s; }
@@ -184,6 +187,7 @@
    });
    window.FRAGMENT07_PLAYER?.render(result);
    window.FRAGMENT07_EXPORT?.render(result);
+   window.FRAGMENT07_CARDS?.render(result);
    updateUrl();
  }
  function showIntro() {
@@ -216,10 +220,13 @@
      transitioning=false;
    },delay);
  }
- function reset() {window.FRAGMENT07_PLAYER?.reset();Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;transitioning=false;updateUrl();showIntro();}
+ function reset() {window.FRAGMENT07_PLAYER?.reset();window.FRAGMENT07_CARDS?.reset();Object.keys(answers).forEach(k=>delete answers[k]);index=0;lastResult=null;transitioning=false;updateUrl();showIntro();}
  $('start-btn').addEventListener('click',startQuiz);
  $('next-btn').addEventListener('click',goNext);
  $('about-open-btn').addEventListener('click',()=>switchPanel(currentPanel==='about' ? 'experience' : 'about'));
+ $('random-open-btn').addEventListener('click',()=>switchPanel(currentPanel==='random' ? 'experience' : 'random'));
+ $('random-close-btn').addEventListener('click',()=>switchPanel('experience'));
+ $('random-next-btn').addEventListener('click',()=>window.FRAGMENT07_RANDOM?.roll());
  $('about-close-btn').addEventListener('click',()=>switchPanel('experience'));
  $('back-btn').addEventListener('click',()=>{if(!transitioning&&index>0){index--;renderQuestion();}});
  $('repeat-btn').addEventListener('click',reset);

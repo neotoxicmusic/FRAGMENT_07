@@ -16,6 +16,8 @@
   <script defer src="motor-web.js"></script>
   <script defer src="reproductor.js"></script>
   <script defer src="playlist-export.js"></script>
+  <script defer src="tarjetas.js"></script>
+  <script defer src="random-fragment.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -26,6 +28,7 @@
         <span class="brand-line">FRAGMENT_07 <small>NEO TOXIC / EXPERIENCIA INTERACTIVA</small></span>
       </a>
       <div class="topbar-actions">
+        <button class="topbar-rect random-open-btn" id="random-open-btn" type="button" aria-expanded="false" aria-controls="random-panel">RANDOM FRAGMENT</button>
         <button class="topbar-rect about-open-btn" id="about-open-btn" type="button" aria-expanded="false" aria-controls="about-panel">ACERCA DE</button>
         <a class="topbar-rect artist-link" id="artist-link" href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer" aria-label="Neo Toxic, visitar perfil artístico">
           <img id="artist-logo" class="artist-logo" alt="Logo de Neo Toxic" hidden />
@@ -96,13 +99,26 @@
             <section id="reproductor" class="music-player" aria-label="Reproductor de tu fragmento"></section>
             <div class="playlist" id="playlist"></div>
             <section id="playlist-export" class="playlist-export" aria-label="Guardar las cinco canciones como playlist"></section>
+            <section id="fragment-card" class="fragment-card" aria-label="Tarjeta personal descargable"></section>
             <div class="result-footer"><strong>ESTE FRAGMENTO ES TUYO.</strong><p>Las coincidencias se calculan a partir de tus elecciones y los perfiles musicales de Neo Toxic; no describen tu personalidad ni tu salud emocional.</p></div>
             <div class="result-actions"><button class="primary-btn" id="repeat-btn" type="button">VOLVER A EMPEZAR <span>↗</span></button><button class="secondary-btn" id="copy-btn" type="button">COPIAR ENLACE <span>↗</span></button><button class="secondary-btn" id="download-btn" type="button">GUARDAR COMO TXT <span>↓</span></button></div>
           </div>
         </div>
+        <div id="random-panel" class="panel-view" role="region" aria-label="RANDOM FRAGMENT" hidden>
+          <div class="screen random-screen">
+            <div class="section-caption"><span class="eyebrow">03 / RANDOM FRAGMENT</span><span class="series">CATÁLOGO ACTIVO_</span></div>
+            <div class="random-head">
+              <span class="question-index">F_07 / AZAR MUSICAL</span>
+              <h1>RANDOM<br /><em>FRAGMENT.</em></h1>
+              <p>Una señal aleatoria desde el catálogo de Neo Toxic. Sin cuestionario: un track, un descubrimiento.</p>
+              <div class="random-head-actions"><button class="primary-btn" id="random-next-btn" type="button">GENERAR OTRO TRACK <span aria-hidden="true">↻</span></button><button class="secondary-btn" id="random-close-btn" type="button">VOLVER <span aria-hidden="true">↗</span></button></div>
+            </div>
+            <div id="random-result" class="random-result" aria-live="polite"></div>
+          </div>
+        </div>
         <div id="about-panel" class="panel-view" role="tabpanel" aria-labelledby="about-open-btn" hidden>
           <div class="screen about-screen">
-            <div class="section-caption"><span class="eyebrow">03 / ACERCA DE</span><span class="series">CONTEXTO_</span></div>
+            <div class="section-caption"><span class="eyebrow">04 / ACERCA DE</span><span class="series">CONTEXTO_</span></div>
             <div class="about-wrap">
               <p class="question-index">ARCHIVO / ORIGEN</p>
               <h1 class="about-title">FRAGMENT_07</h1>

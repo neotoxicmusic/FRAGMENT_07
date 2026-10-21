@@ -105,8 +105,8 @@
     const unavailable = result.playlist.filter(track => !spotifyId(track));
     host.replaceChildren();
     host.append(
-      node('p','export-kicker','04 / GUARDAR'),
-      node('h2','export-title','Guardá tu fragmento en Spotify'),
+      node('p','export-kicker','04 / GUARDAR · ACCESO LIMITADO'),
+      node('h2','export-title','Guardá tu fragmento en Spotify · BETA'),
       node('p','export-description','Convertí estas cinco canciones en una playlist privada de Spotify, en el mismo orden de tu selección.')
     );
     const outcome = node('div','export-result'); outcome.id='export-result'; outcome.hidden=true; outcome.setAttribute('role','status');
@@ -115,13 +115,14 @@
     const button = node('button','export-button','+ CREAR PLAYLIST EN SPOTIFY ↗');
     button.type='button'; button.id='export-spotify-btn';
     button.disabled=unavailable.length>0;
-    button.append(node('small','',''+(5-unavailable.length)+'/5 canciones enlazadas'));
+    button.append(node('span','export-beta-badge','BETA'));
+    button.append(node('small','',''+(5-unavailable.length)+'/5 canciones enlazadas')); 
     if (unavailable.length) button.title='Faltan: '+unavailable.map(t=>t.title).join(', ');
     button.addEventListener('click', exportSpotify);
     actions.append(button);host.append(actions);
     const msg = node('p','export-message',''); msg.id='export-message'; msg.setAttribute('role','status');host.append(msg);
     if (unavailable.length) status('Hay temas que todavía no tienen enlace de canción individual en Spotify.');
-    host.append(node('p','export-hint','Durante las pruebas, Spotify solo permite autorizar hasta cinco cuentas añadidas por el desarrollador. Tu cuenta debe tener permiso para usar esta función.'));
+    host.append(node('p','export-hint','BETA · Spotify limita la creación automática de playlists a cinco cuentas autorizadas por el desarrollador. El cuestionario, la reproducción y las tarjetas funcionan para todos.'));
     returned();
   }
   window.FRAGMENT07_EXPORT = { render };
