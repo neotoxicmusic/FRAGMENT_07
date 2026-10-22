@@ -140,19 +140,20 @@
     text(ctx,'ARCHIVE SYSTEM  //  2026',91,157,19,C.muted);
     text(ctx,'RESULT GENERATED',734,110,13,C.red,true,265);
     line(ctx,90,190,990,190,'rgba(241,239,235,.29)',2);
+    // Mantener las tres estéticas originales. El título fijo identifica la tarjeta;
+    // el arquetipo emocional personalizado pasa a ser un subtítulo.
     const name=identity.name;
     if(currentStyle==='poster'){
-      text(ctx,'TU FRAGMENTO',90,255,22,C.red,true);
-      fitText(ctx,name,86,isStory?362:338,915,69,28,true,C.white);
+      text(ctx,'REGISTRO / 07',90,255,22,C.red,true);
     }else if(currentStyle==='terminal'){
-      text(ctx,'> FRAGMENT NAME :',90,252,23,C.red);
-      fitText(ctx,name,85,isStory?364:336,915,66,26,true,C.white);
+      text(ctx,'> REGISTRO EMOCIONAL :',90,252,23,C.red);
     }else{
       text(ctx,'REGISTRO EMOCIONAL / '+identity.id,90,255,19,C.red);
-      fitText(ctx,name,85,isStory?357:333,915,63,26,true,C.white);
     }
-    const quote=isStory?421:382;
-    fitText(ctx,identity.line,90,quote,845,25,19,false,C.muted);
+    fitText(ctx,'MI FRAGMENTO',86,isStory?342:307,915,60,38,true,C.white);
+    fitText(ctx,name,90,isStory?402:359,915,33,20,true,C.red);
+    const quote=isStory?458:401;
+    fitText(ctx,identity.line,90,quote,845,23,16,false,C.muted);
     const motifTop=isStory?515:430;const motifBottom=isStory?1060:620;
     motif(ctx,currentStyle,motifTop,motifBottom,identity.profile,r);
     const sectionY=isStory?1162:682;
@@ -186,7 +187,7 @@
     selection=result;identity=classify(result);
     const host=$('fragment-card');if(!host)return;
     host.replaceChildren();
-    host.append(make('p','card-kicker','05 / TARJETA PERSONAL'),make('h2','card-heading','ARCHIVO DE TU FRAGMENTO'),make('p','card-subheading','Descargá una pieza creada a partir de tus siete respuestas y las cinco canciones seleccionadas.'));
+    host.append(make('p','card-kicker','05 / TARJETA PERSONAL'),make('h2','card-heading','MI FRAGMENTO'),make('p','card-subheading','Descargá una pieza creada a partir de tus siete respuestas y las cinco canciones seleccionadas.'));
     const idbox=make('div','card-archetype');idbox.append(make('strong',null,identity.name),make('span',null,identity.line));host.append(idbox);
     const controls=make('div','card-controls');
     function makeSelect(caption,options,value,handler){
