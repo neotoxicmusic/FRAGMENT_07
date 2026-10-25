@@ -143,19 +143,24 @@
     // Mantener las tres estéticas originales. El título fijo identifica la tarjeta;
     // el arquetipo emocional personalizado pasa a ser un subtítulo.
     const name=identity.name;
+    // El lienzo cuadrado requiere su propia grilla vertical: con la distribución
+    // anterior, "REGISTRO EMOCIONAL" quedaba bajo el título de 60 px.
+    // Reservar bandas independientes también para el arquetipo y la descripción.
+    // Se mantienen colores, fuentes, motivos, efecto CRT y la composición original.
+    const layout=isStory
+      ? {kicker:255,title:342,subtitle:402,description:458,motifTop:515,motifBottom:1060}
+      : {kicker:240,title:334,subtitle:398,description:448,motifTop:484,motifBottom:627};
     if(currentStyle==='poster'){
-      text(ctx,'REGISTRO / 07',90,255,22,C.red,true);
+      text(ctx,'REGISTRO / 07',90,layout.kicker,22,C.red,true);
     }else if(currentStyle==='terminal'){
-      text(ctx,'> REGISTRO EMOCIONAL :',90,252,23,C.red);
+      text(ctx,'> REGISTRO EMOCIONAL :',90,layout.kicker-3,23,C.red);
     }else{
-      text(ctx,'REGISTRO EMOCIONAL / '+identity.id,90,255,19,C.red);
+      text(ctx,'REGISTRO EMOCIONAL / '+identity.id,90,layout.kicker,19,C.red);
     }
-    fitText(ctx,'MI FRAGMENTO',86,isStory?342:307,915,60,38,true,C.white);
-    fitText(ctx,name,90,isStory?402:359,915,33,20,true,C.red);
-    const quote=isStory?458:401;
-    fitText(ctx,identity.line,90,quote,845,23,16,false,C.muted);
-    const motifTop=isStory?515:430;const motifBottom=isStory?1060:620;
-    motif(ctx,currentStyle,motifTop,motifBottom,identity.profile,r);
+    fitText(ctx,'MI FRAGMENTO',86,layout.title,915,60,38,true,C.white);
+    fitText(ctx,name,90,layout.subtitle,915,33,20,true,C.red);
+    fitText(ctx,identity.line,90,layout.description,845,23,16,false,C.muted);
+    motif(ctx,currentStyle,layout.motifTop,layout.motifBottom,identity.profile,r);
     const sectionY=isStory?1162:682;
     text(ctx,'SELECCIÓN / 05 TRACKS',90,sectionY,22,C.red,true);
     line(ctx,90,sectionY+24,990,sectionY+24,'rgba(241,239,235,.32)',2);
