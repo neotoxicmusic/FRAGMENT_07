@@ -40,32 +40,9 @@
     </header>
     <main class="main-layout">
       <aside class="visual-pane" aria-label="Identidad visual de FRAGMENT_07">
-        <div class="visual-top" aria-hidden="true"><span>F_07 / DISPOSITIVO</span><span class="micro-symbol">◆</span><span id="visual-state" hidden>EN PROCESO</span></div>
+        <div class="visual-top" aria-hidden="true"><span id="visual-state" hidden>EN PROCESO</span></div>
         <div class="visual-frame retro-grid ascii-frame">
           <div class="ascii-scene" aria-hidden="true">
-<pre class="ascii-detail detail-screen-1">
-┌──────────┐
-│ SYS_07   │
-│ 011001   │
-└──────────┘
-</pre>
-<pre class="ascii-detail detail-screen-2">
-┌──────┐
-│ RUN  │
-│ ███  │
-└──────┘
-</pre>
-<pre class="ascii-detail detail-computer">
-  _________
- |  CRT07 |
- | [____] |
- |________|
-    ||||
-  __||||__
-</pre>
-<pre class="ascii-detail detail-cable">
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-</pre>
 <div class="ascii-usb ascii-main ascii-image-wrap">
   <img class="ascii-render-image" src="assets/usb_ascii_render.png" alt="USB SCII DELUXE en estilo ASCII retro" />
 </div>
@@ -80,12 +57,14 @@
       <section class="content-pane" id="experience" aria-live="polite">
         <div id="experience-panel" class="panel-view active" role="region" aria-label="Experiencia musical">
           <div id="intro-view" class="screen intro-screen">
-            <p class="intro-kicker">NEO TOXIC PRESENTA</p>
-            <h1 class="intro-title">FRAGMENT<span class="accent">_</span>07</h1>
+                        <h1 class="intro-title">FRAGMENT<span class="accent">_</span>07</h1>
             <p class="intro-description">Un fragmento musical construido a partir de tus elecciones.</p>
             <button class="primary-btn intro-start" id="start-btn" type="button">EMPEZAR <span aria-hidden="true">↗</span></button>
-            <span class="intro-index" aria-hidden="true">[ 07 / F_07 ]</span>
-          </div>
+            <div id="history-block" class="history-block" hidden>
+              <p class="history-kicker">ÚLTIMOS FRAGMENTOS</p>
+              <div id="history-list" class="history-list"></div>
+            </div>
+                      </div>
           <div id="questions-view" class="screen" hidden>
             <div class="section-caption"><span class="eyebrow">01 / EXPERIENCIA</span></div>
             <div class="progress-top"><span id="step-label">PREGUNTA 01 / 07</span><span id="percent-label">14%</span></div>

@@ -11,10 +11,60 @@
  let index = 0;
  let lastResult = null;
  let transitioning = false;
+ const historyKey = 'fragment07_history_v07';
  const $ = id => document.getElementById(id);
  const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
  const escapeAttr = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const fmt = n => String(n).padStart(2,'0');
+ const safeJsonParse = raw => { try { return JSON.parse(raw); } catch(_e){ return null; } };
+ const currentCode = () => data.questions.map(q=>answers[q.id] || '').join('');
+ function loadHistory(){
+   if(!window.localStorage) return [];
+   const parsed = safeJsonParse(localStorage.getItem(historyKey));
+   return Array.isArray(parsed) ? parsed.filter(item => item && /^[abcd]{7}$/.test(item.code || '')).slice(0,3) : [];
+ }
+ function saveHistory(result){
+   if(!window.localStorage || !result) return;
+   const code = currentCode();
+   if(!/^[abcd]{7}$/.test(code)) return;
+   const entry = {
+     code,
+     headline: result.headline || 'MI FRAGMENTO',
+     subtitle: result.subtitle || '',
+     tracks: Array.isArray(result.playlist) ? result.playlist.slice(0,3).map(t => t.title) : [],
+     createdAt: new Date().toISOString()
+   };
+   const next = [entry, ...loadHistory().filter(item => item.code !== code)].slice(0,3);
+   try { localStorage.setItem(historyKey, JSON.stringify(next)); } catch(_e) {}
+ }
+ function openHistoryEntry(code){
+   if(!/^[abcd]{7}$/.test(code)) return;
+   data.questions.forEach((q,i)=>{ answers[q.id] = code[i]; });
+   index = 0;
+   switchPanel('experience');
+   try { renderResult(engine.recommend({...answers})); }
+   catch(err){ showToast(err?.message || 'No se pudo recuperar ese fragmento.'); }
+ }
+ function renderHistory(){
+   const block = $('history-block');
+   const list = $('history-list');
+   if(!block || !list) return;
+   const items = loadHistory();
+   list.replaceChildren();
+   if(!items.length){ block.hidden = true; return; }
+   block.hidden = false;
+   items.forEach((item, idx) => {
+     const button = el('button','history-item');
+     button.type = 'button';
+     button.addEventListener('click',()=>openHistoryEntry(item.code));
+     const top = el('span','history-item-top', `FRAGMENTO ${fmt(idx+1)}`);
+     const title = el('strong','history-item-title', item.headline || 'MI FRAGMENTO');
+     const meta = el('span','history-item-meta', (item.tracks || []).join(' · ') || 'Volver a abrir selección');
+     const arrow = el('span','history-item-arrow','↗');
+     button.append(top,title,meta,arrow);
+     list.append(button);
+   });
+ }
  const spotifyArtist='https://open.spotify.com/intl-es/artist/3pwwZMRAKhhgDO5XsQcEg8';
  const validHttpUrl = (s,domain) => {try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&(!domain || (u.hostname===domain || u.hostname.endsWith('.'+domain))) ? u.href : null;}catch(_){return null;}};
  function setupArtist() {
@@ -192,11 +242,14 @@
    window.FRAGMENT07_EXPORT?.render(result);
    window.FRAGMENT07_CARDS?.render(result);
    updateUrl();
+   saveHistory(result);
+   renderHistory();
  }
  function showIntro() {
    $('questions-view').hidden=true;$('result-view').hidden=true;$('intro-view').hidden=false;
    $('intro-view').classList.remove('is-exiting');
    setStateText('LISTO');
+   renderHistory();
  }
  function startQuiz() {
    if(transitioning)return;
@@ -250,6 +303,7 @@
     const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=el('a');link.href=url;link.download='mi_fragmento_07.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  });
  setupArtist();
+ renderHistory();
  switchPanel('experience');
  // Enlace #fragment=abcdefg permite abrir directamente una recomendación compartida.
  const matched=location.hash.match(/^#fragment=([abcd]{7})$/);
