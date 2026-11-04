@@ -143,24 +143,19 @@
     // Mantener las tres estéticas originales. El título fijo identifica la tarjeta;
     // el arquetipo emocional personalizado pasa a ser un subtítulo.
     const name=identity.name;
-    // El lienzo cuadrado requiere su propia grilla vertical: con la distribución
-    // anterior, "REGISTRO EMOCIONAL" quedaba bajo el título de 60 px.
-    // Reservar bandas independientes también para el arquetipo y la descripción.
-    // Se mantienen colores, fuentes, motivos, efecto CRT y la composición original.
-    const layout=isStory
-      ? {kicker:255,title:342,subtitle:402,description:458,motifTop:515,motifBottom:1060}
-      : {kicker:240,title:334,subtitle:398,description:448,motifTop:484,motifBottom:627};
     if(currentStyle==='poster'){
-      text(ctx,'REGISTRO / 07',90,layout.kicker,22,C.red,true);
+      text(ctx,'REGISTRO / 07',90,255,22,C.red,true);
     }else if(currentStyle==='terminal'){
-      text(ctx,'> REGISTRO EMOCIONAL :',90,layout.kicker-3,23,C.red);
+      text(ctx,'> REGISTRO EMOCIONAL :',90,252,23,C.red);
     }else{
-      text(ctx,'REGISTRO EMOCIONAL / '+identity.id,90,layout.kicker,19,C.red);
+      text(ctx,'REGISTRO EMOCIONAL / '+identity.id,90,255,19,C.red);
     }
-    fitText(ctx,'MI FRAGMENTO',86,layout.title,915,60,38,true,C.white);
-    fitText(ctx,name,90,layout.subtitle,915,33,20,true,C.red);
-    fitText(ctx,identity.line,90,layout.description,845,23,16,false,C.muted);
-    motif(ctx,currentStyle,layout.motifTop,layout.motifBottom,identity.profile,r);
+    fitText(ctx,'MI FRAGMENTO',86,isStory?342:307,915,60,38,true,C.white);
+    fitText(ctx,name,90,isStory?402:359,915,33,20,true,C.red);
+    const quote=isStory?458:401;
+    fitText(ctx,identity.line,90,quote,845,23,16,false,C.muted);
+    const motifTop=isStory?515:430;const motifBottom=isStory?1060:620;
+    motif(ctx,currentStyle,motifTop,motifBottom,identity.profile,r);
     const sectionY=isStory?1162:682;
     text(ctx,'SELECCIÓN / 05 TRACKS',90,sectionY,22,C.red,true);
     line(ctx,90,sectionY+24,990,sectionY+24,'rgba(241,239,235,.32)',2);
@@ -192,7 +187,7 @@
     selection=result;identity=classify(result);
     const host=$('fragment-card');if(!host)return;
     host.replaceChildren();
-    host.append(make('p','card-kicker','05 / TARJETA PERSONAL'),make('h2','card-heading','MI FRAGMENTO'),make('p','card-subheading','Descargá una pieza creada a partir de tus siete respuestas y las cinco canciones seleccionadas.'));
+    host.append(make('p','card-kicker','05 / TU TARJETA PERSONAL'),make('h2','card-heading','COMPARTÍ TU FRAGMENTO'),make('p','card-subheading','Elegí un diseño y descargá tu resultado para compartirlo en historias o publicaciones.'));
     const idbox=make('div','card-archetype');idbox.append(make('strong',null,identity.name),make('span',null,identity.line));host.append(idbox);
     const controls=make('div','card-controls');
     function makeSelect(caption,options,value,handler){
@@ -205,7 +200,7 @@
     makeSelect('FORMATO',[['story','HISTORIA · 1080 × 1920'],['square','CUADRADO · 1080 × 1080']],currentFormat,v=>{currentFormat=v;updateLater();});
     host.append(controls);
     const shell=make('div','card-preview-shell');canvas=make('canvas','fragment-card-canvas');canvas.setAttribute('role','img');shell.append(canvas);host.append(shell);
-    const actions=make('div','card-actions');const button=make('button','card-download','↓ DESCARGAR TARJETA PNG');button.type='button';
+    const actions=make('div','card-actions');const button=make('button','card-download','↓ DESCARGAR PARA COMPARTIR');button.type='button';
     button.addEventListener('click',()=>{
       if(!canvas||!selection)return;
       const link=document.createElement('a');const name=`FRAGMENT_07_${identity.name.replace(/\s+/g,'_')}_${currentStyle}_${currentFormat}.png`;
@@ -214,6 +209,7 @@
       else save(canvas.toDataURL('image/png'));
     });
     actions.append(button);host.append(actions);
+    host.append(make('p','card-share-hint','PNG en alta resolución · Historia 9:16 o publicación 1:1'));
     host.append(make('p','card-disclaimer','El nombre es una interpretación artística de las respuestas, no una evaluación psicológica. El efecto CRT se incluye en el PNG.'));
     updateLater();
   }

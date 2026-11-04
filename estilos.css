@@ -673,3 +673,54 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 @media(prefers-reduced-motion:reduce){
   .ascii-image-wrap{animation:none!important}
 }
+
+/* FRAGMENT_07 v0.7 · fix de alineación del USB en la vista RESULTADO.
+   La columna visual deja de estirarse con la altura de la playlist.
+   :has() es compatible con Edge/Chrome modernos. No afecta la portada inicial. */
+@media (min-width:901px){
+  .main-layout:has(#result-view:not([hidden])) > .visual-pane{
+    align-self:start;
+  }
+  .main-layout:has(#result-view:not([hidden])) .visual-frame{
+    flex:none;
+    height:340px;
+    min-height:340px;
+  }
+  .main-layout:has(#result-view:not([hidden])) .ascii-scene{
+    height:100%;
+    min-height:0;
+  }
+  .main-layout:has(#result-view:not([hidden])) .ascii-image-wrap{
+    top:-28px;
+  }
+}
+
+/* v0.7 · pulido de lanzamiento (07/11): recorrido, historial y tarjeta compartible. */
+.result-history-area{margin-top:17px;padding-top:7px;max-width:560px}
+.result-history-toggle{width:100%;min-height:45px;display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:transparent;color:#f5f5f5;text-align:left;font:9px/1.7 var(--display);letter-spacing:.07em;transition:color .18s ease,border-color .18s ease}
+.result-history-toggle:hover{color:#fff;border-bottom-color:rgba(213,58,52,.7)}
+.result-history-count{margin-left:auto;color:var(--soft);font:8px/1.6 var(--display)}
+.result-history-indicator{font:20px/1 var(--body);color:var(--red);transition:transform .2s ease}
+.result-history-toggle[aria-expanded="true"] .result-history-indicator{transform:rotate(45deg)}
+.result-history-list{margin:13px 0 0}
+.result-history-list .history-item{padding:12px 14px}
+/* La animación se activa cuando cada canción llega al viewport, no antes. */
+.track-reveal-pending{opacity:0;transform:translateY(12px)}
+.track-reveal-visible{animation:fragmentTrackArrive .42s cubic-bezier(.17,.68,.31,1) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes fragmentTrackArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* Más jerarquía para compartir, sin alterar el aspecto del PNG exportado. */
+.fragment-card{border-color:rgba(255,255,255,.15);background:linear-gradient(155deg,#161619 0%,#101114 75%)}
+.card-heading{font-size:clamp(14px,1.7vw,21px)}
+.card-download{min-height:55px;font-size:9px;letter-spacing:.06em;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.card-download:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(213,58,52,.23)}
+.card-share-hint{margin:10px 0 0;font:8px/1.6 var(--display);color:var(--soft);letter-spacing:.04em}
+@media(max-width:760px){
+  .result-history-toggle{font-size:8px;min-height:43px}
+  .card-heading{font-size:13px}
+  .card-download{font-size:8px}
+  .card-share-hint{font-size:7px;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .track-reveal-pending,.track-reveal-visible{animation:none!important;opacity:1!important;transform:none!important}
+  .result-history-indicator,.card-download{transition:none!important}
+}

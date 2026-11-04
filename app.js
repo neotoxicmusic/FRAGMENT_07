@@ -11,6 +11,7 @@
  let index = 0;
  let lastResult = null;
  let transitioning = false;
+ let resultTrackObserver = null;
  const historyKey = 'fragment07_history_v07';
  const $ = id => document.getElementById(id);
  const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
@@ -19,12 +20,14 @@
  const safeJsonParse = raw => { try { return JSON.parse(raw); } catch(_e){ return null; } };
  const currentCode = () => data.questions.map(q=>answers[q.id] || '').join('');
  function loadHistory(){
-   if(!window.localStorage) return [];
-   const parsed = safeJsonParse(localStorage.getItem(historyKey));
-   return Array.isArray(parsed) ? parsed.filter(item => item && /^[abcd]{7}$/.test(item.code || '')).slice(0,3) : [];
+   // localStorage puede estar restringido (modo privado o políticas del navegador).
+   try {
+     const parsed = safeJsonParse(window.localStorage.getItem(historyKey));
+     return Array.isArray(parsed) ? parsed.filter(item => item && /^[abcd]{7}$/.test(item.code || '')).slice(0,3) : [];
+   } catch(_e) { return []; }
  }
  function saveHistory(result){
-   if(!window.localStorage || !result) return;
+   if(!result) return;
    const code = currentCode();
    if(!/^[abcd]{7}$/.test(code)) return;
    const entry = {
@@ -35,25 +38,19 @@
      createdAt: new Date().toISOString()
    };
    const next = [entry, ...loadHistory().filter(item => item.code !== code)].slice(0,3);
-   try { localStorage.setItem(historyKey, JSON.stringify(next)); } catch(_e) {}
+   try { window.localStorage.setItem(historyKey, JSON.stringify(next)); } catch(_e) {}
  }
  function openHistoryEntry(code){
    if(!/^[abcd]{7}$/.test(code)) return;
    data.questions.forEach((q,i)=>{ answers[q.id] = code[i]; });
    index = 0;
    switchPanel('experience');
-   try { renderResult(engine.recommend({...answers})); }
+   try { renderResult(engine.recommend({...answers}), false); }
    catch(err){ showToast(err?.message || 'No se pudo recuperar ese fragmento.'); }
  }
- function renderHistory(){
-   const block = $('history-block');
-   const list = $('history-list');
-   if(!block || !list) return;
-   const items = loadHistory();
+ function createHistoryList(list,items){
    list.replaceChildren();
-   if(!items.length){ block.hidden = true; return; }
-   block.hidden = false;
-   items.forEach((item, idx) => {
+   items.forEach((item,idx)=>{
      const button = el('button','history-item');
      button.type = 'button';
      button.addEventListener('click',()=>openHistoryEntry(item.code));
@@ -63,6 +60,47 @@
      const arrow = el('span','history-item-arrow','↗');
      button.append(top,title,meta,arrow);
      list.append(button);
+   });
+ }
+ function renderHistory(){
+   const items=loadHistory();
+   const block=$('history-block');
+   const list=$('history-list');
+   if(block && list){
+     block.hidden=!items.length;
+     createHistoryList(list,items);
+   }
+   const area=$('result-history-area');
+   const resultList=$('result-history-list');
+   const count=$('result-history-count');
+   if(area && resultList){
+     area.hidden=!items.length;
+     createHistoryList(resultList,items);
+     if(count)count.textContent=`${fmt(items.length)} / 03`;
+   }
+ }
+ function collapseResultHistory(){
+   const btn=$('result-history-toggle');
+   const list=$('result-history-list');
+   if(btn && list){ btn.setAttribute('aria-expanded','false'); list.hidden=true; }
+ }
+ function setupTrackReveal(list){
+   if(resultTrackObserver){ resultTrackObserver.disconnect(); resultTrackObserver=null; }
+   if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const rows=[...list.querySelectorAll('.track')];
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting)continue;
+       entry.target.classList.remove('track-reveal-pending');
+       entry.target.classList.add('track-reveal-visible');
+       observer.unobserve(entry.target);
+     }
+   },{threshold:0.10,rootMargin:'0px 0px -12px 0px'});
+   resultTrackObserver=observer;
+   rows.forEach((row,i)=>{
+     row.style.setProperty('--reveal-delay',`${i*65}ms`);
+     row.classList.add('track-reveal-pending');
+     observer.observe(row);
    });
  }
  const spotifyArtist='https://open.spotify.com/intl-es/artist/3pwwZMRAKhhgDO5XsQcEg8';
@@ -206,7 +244,7 @@
    return 'https://open.spotify.com/search/'+encodeURIComponent(query);
  }
  function youtubeSearch(title) {return 'https://www.youtube.com/results?search_query='+encodeURIComponent('Neo Toxic '+title);}
- function renderResult(result) {
+ function renderResult(result, remember = true) {
    lastResult=result;
    $('intro-view').hidden=true;$('questions-view').hidden=true;$('result-view').hidden=false;
    setStateText('COMPLETADO');
@@ -242,8 +280,10 @@
    window.FRAGMENT07_EXPORT?.render(result);
    window.FRAGMENT07_CARDS?.render(result);
    updateUrl();
-   saveHistory(result);
+   if(remember)saveHistory(result);
    renderHistory();
+   collapseResultHistory();
+   setupTrackReveal(list);
  }
  function showIntro() {
    $('questions-view').hidden=true;$('result-view').hidden=true;$('intro-view').hidden=false;
@@ -286,6 +326,13 @@
  $('about-close-btn').addEventListener('click',()=>switchPanel('experience'));
  $('back-btn').addEventListener('click',()=>{if(!transitioning&&index>0){index--;renderQuestion();}});
  $('repeat-btn').addEventListener('click',reset);
+ $('result-history-toggle').addEventListener('click',()=>{
+   const list=$('result-history-list');
+   const button=$('result-history-toggle');
+   const opening=list.hidden;
+   list.hidden=!opening;
+   button.setAttribute('aria-expanded',String(opening));
+ });
  $('copy-btn').textContent = location.protocol==='file:' ? 'COPIAR TRACKLIST ↗' : 'COPIAR ENLACE ↗';
  $('copy-btn').addEventListener('click', async ()=>{
    const local=location.protocol==='file:';
