@@ -1,0 +1,37 @@
+ARCHIVE_3D — GALERÍA INTERACTIVA / PS1 A
+Prototipo independiente a partir de la galería original (no del museo caminable)
+
+CÓMO ABRIR
+1) Extraé el ZIP completo.
+2) Abrí index.html en Edge, Chrome o Firefox.
+3) Elegí ORÍGENES, CRISIS o CAOS Y ALIVIO. Usá las flechas o desliza la galería para cambiar de álbum.
+4) Hacé clic/tocá una portada para abrir el VISOR 3D.
+
+VISOR
+- GIRAR: arrastrá con mouse o dedo. Mueve libremente la rotación horizontal y vertical.
+- MOVER: elegí el botón MOVER y arrastrá para desplazar el objeto dentro del visor.
+- ZOOM: rueda del mouse (o botones - / +).
+- REINICIAR: devuelve posición, escala y orientación.
+- HD ORIGINAL: alterna la portada sin pixelar (solo en el paquete completo).
+- ESC: cierra el visor. En teclado: flechas para girar/mover y +/- para zoom.
+
+CONCEPTO
+- Conserva las 3 eras y los 11 lanzamientos históricos 2015–2026.
+- Sin recorrido FPS, WASD, corredores ni paredes atravesables.
+- La perspectiva de la galería es fija; solo se manipula la carátula elegida.
+- Portadas originales sin alterar en assets/covers/.
+- Interpretación PS1 opción A: portadas 192×192 ligeramente cuantizadas y escaladas, dithering, ruido de pantalla, contraste, cantos visibles.
+- La contracara del objeto 3D es una ficha DISEÑADA para este prototipo, NO una contraportada oficial.
+
+ARCHIVOS
+index.html              Interfaz de la galería
+museo.css               Estética, perspectiva y visor
+museo.js                Navegación, interacciones y controles
+catalogo-archive.js     Catálogo de 11 obras
+assets/ps1/             Versiones optimizadas pixeladas para pantalla
+assets/covers/          Originales intactos (edición completa)
+
+NOTAS
+- No publica ni modifica FRAGMENT_07 v0.7, GitHub ni Vercel.
+- Sin Three.js, sin WebGL y sin dependencias de npm.
+- El paquete liviano no incluye originales en alta resolución: botón HD deshabilitado.

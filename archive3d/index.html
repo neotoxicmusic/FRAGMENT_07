@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="ARCHIVE_3D: galería digital interactiva de las portadas históricas de Neo Toxic, 2015–2026. Un proyecto de FRAGMENT_07.">
+  <title>ARCHIVE_3D — FRAGMENT_07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="museo.css">
+  <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
+  <script defer src="catalogo-archive.js"></script>
+  <script defer src="museo.js"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">F_07<span class="brand-dot">.</span></span>
+        <span class="brand-rule"></span>
+        <div class="brand-head">
+          <span class="eyebrow">FRAGMENT_07 / EXTENSIÓN EXPERIMENTAL</span>
+          <strong>ARCHIVE<span class="accent">_3D</span></strong>
+        </div>
+      </div>
+      <a class="return-link" href="https://fragment07.vercel.app/" target="_blank" rel="noopener noreferrer">VOLVER A FRAGMENT_07 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="intro-line">
+      <div><span class="signal" aria-hidden="true"></span><span>EXHIBICIÓN DIGITAL / NEO TOXIC</span></div>
+      <span class="subtle">11 PIEZAS <span class="accent">/</span> 2015—2026</span>
+    </div>
+
+    <main class="museum-grid">
+      <nav class="room-menu" aria-label="Salas del museo">
+        <div class="menu-label">ERAS / 2015—2026</div>
+        <button class="room-button active" data-room="origins" type="button" aria-current="true">
+          <span class="room-index">01</span>
+          <span class="room-name">ORÍGENES<small>2015—2020</small></span>
+          <span class="room-count">06</span>
+        </button>
+        <button class="room-button" data-room="crisis" type="button">
+          <span class="room-index">02</span>
+          <span class="room-name">CRISIS<small>2021—2024</small></span>
+          <span class="room-count">03</span>
+        </button>
+        <button class="room-button" data-room="caos" type="button">
+          <span class="room-index">03</span>
+          <span class="room-name">CAOS Y ALIVIO<small>2026</small></span>
+          <span class="room-count">02</span>
+        </button>
+        <div class="nav-description">
+          <div class="tiny-plus">+</div>
+          <p>Once lanzamientos de Neo Toxic en una galería experimental.</p>
+          <p>Tocá una portada para manipularla en 3D.</p>
+          <span class="nav-corner">NTX / ARCHIVE_01</span>
+        </div>
+      </nav>
+
+      <section class="stage-frame" aria-label="Galería de portadas interactiva">
+        <div class="stage-header">
+          <div class="stage-heading">
+            <span id="roomIndex" class="tiny-id">ERA 01 / 03</span>
+            <h1 id="roomTitle">ORÍGENES</h1>
+            <p id="roomPeriod">2015—2020</p>
+          </div>
+          <div class="view-badge"><span class="view-circle"></span>PS1 / GALERÍA</div>
+        </div>
+        <div class="stage" id="stage" aria-label="Portadas navegables con perspectiva">
+          <div class="wall" aria-hidden="true"></div>
+          <div class="room-light" aria-hidden="true"></div>
+          <div class="floor" aria-hidden="true"></div>
+          <div class="scene-horizon" aria-hidden="true"></div>
+          <div class="stage-sheen" aria-hidden="true"></div>
+          <div class="exhibits" id="exhibits"></div>
+          <div class="stage-corner tl" aria-hidden="true"></div>
+          <div class="stage-corner tr" aria-hidden="true"></div>
+          <div class="stage-corner bl" aria-hidden="true"></div>
+          <div class="stage-corner br" aria-hidden="true"></div>
+        </div>
+        <div class="stage-controls">
+          <button type="button" class="arrow-btn" id="prevBtn" aria-label="Obra anterior">←</button>
+          <div class="stage-counter"><span id="pieceCounter">01 / 06</span><span class="counter-caption">DESLIZÁ · FLECHAS · SELECCIONÁ</span></div>
+          <button type="button" class="arrow-btn" id="nextBtn" aria-label="Obra siguiente">→</button>
+        </div>
+      </section>
+
+      <aside class="information" aria-labelledby="infoLabel">
+        <div class="info-top"><span id="infoLabel">FICHA DE OBRA</span><span id="infoId">Nº 001</span></div>
+        <div class="info-cover-wrap"><img id="infoCover" src="assets/covers/001_toxic_sounds.png" alt="Portada original de Toxic Sounds"></div>
+        <div class="info-meta"><span id="infoEra">ORÍGENES / 2015—2020</span><span class="accent">●</span></div>
+        <h2 id="infoTitle">Toxic Sounds</h2>
+        <div class="info-grid">
+          <div><small>ARTISTA</small><strong>NEO TOXIC</strong></div>
+          <div><small>FECHA</small><strong id="infoDate">17 OCT 2015</strong></div>
+          <div class="wide"><small>FORMATO</small><strong id="infoType">ÁLBUM</strong></div>
+        </div>
+        <p class="info-note" id="infoNote">El primer lanzamiento de la colección histórica que estamos exhibiendo.</p>
+        <button class="detail-btn" type="button" id="detailBtn">EXAMINAR EN 3D <span aria-hidden="true">↗</span></button>
+        <div class="info-foot"><span>ARCHIVE_3D</span><span>FRAGMENT_07 / PROTOTIPO PS1</span></div>
+      </aside>
+    </main>
+
+    <footer class="timeline-area" aria-label="Línea de tiempo de lanzamientos">
+      <div class="timeline-top"><span>CRONOLOGÍA / 11 LANZAMIENTOS</span><span>SELECCIONÁ UN AÑO PARA SALTAR</span></div>
+      <div class="timeline-scroll"><div class="timeline" id="timeline"></div></div>
+      <div class="footer-note"><span>ORIGINALES CONSERVADOS / PREVIEWS PS1</span><span>© NEO TOXIC · FRAGMENT_07</span></div>
+    </footer>
+  </div>
+
+  <dialog class="cover-dialog" id="coverDialog" aria-label="Visor de portada 3D interactiva">
+    <div class="viewer-head">
+      <div class="viewer-heading"><span class="tiny-id">ARCHIVE_3D / OBJECT VIEWER</span><strong id="dialogTitle">TOXIC SOUNDS</strong><span id="dialogDate">17/10/2015</span></div>
+      <button type="button" class="dialog-close" id="dialogClose" aria-label="Cerrar visor">✕</button>
+    </div>
+    <div class="viewer-stage" id="viewerStage" role="group" aria-label="Objeto interactivo. Arrastrá para girar o mover según el modo activo." tabindex="0">
+      <div class="viewer-grid" aria-hidden="true"></div>
+      <div class="viewer-shadow" id="viewerShadow" aria-hidden="true"></div>
+      <div class="viewer-object" id="viewerObject" aria-label="Carátula tridimensional">
+        <div class="case-face case-front"><img id="dialogImage" src="assets/covers/001_toxic_sounds.png" alt="Portada de Toxic Sounds" draggable="false"></div>
+        <div class="case-face case-back"><div class="back-ink"><span>NEO TOXIC</span><span id="viewerBackTitle">TOXIC SOUNDS</span><small id="viewerBackDate">2015 / ARCHIVE_3D</small><span class="back-symbol">F_07</span></div></div>
+        <div class="case-edge case-edge-left" aria-hidden="true"></div><div class="case-edge case-edge-right" aria-hidden="true"></div>
+        <div class="case-edge case-edge-top" aria-hidden="true"></div><div class="case-edge case-edge-bottom" aria-hidden="true"></div>
+      </div>
+      <span class="viewer-axis" aria-hidden="true">X / Y / Z</span>
+      <span class="viewer-mode-label" id="viewerModeLabel">ROTACIÓN ACTIVA</span>
+    </div>
+    <div class="viewer-tools" aria-label="Controles del visor 3D">
+      <div class="viewer-tool-group" role="group" aria-label="Modo de interacción">
+        <button type="button" class="viewer-tool active" id="viewerRotate" aria-pressed="true">↻ GIRAR</button>
+        <button type="button" class="viewer-tool" id="viewerMove" aria-pressed="false">✥ MOVER</button>
+      </div>
+      <div class="viewer-tool-group" role="group" aria-label="Acercamiento">
+        <button type="button" class="viewer-tool viewer-zoom" id="viewerZoomOut" aria-label="Alejar">−</button>
+        <span class="viewer-zoom-caption" id="viewerZoomCaption">100%</span>
+        <button type="button" class="viewer-tool viewer-zoom" id="viewerZoomIn" aria-label="Acercar">+</button>
+      </div>
+      <button type="button" class="viewer-tool" id="viewerOriginal" aria-pressed="false">HD ORIGINAL</button>
+      <button type="button" class="viewer-tool" id="viewerReset">REINICIAR</button>
+    </div>
+    <p class="viewer-help">ARRASTRÁ PARA GIRAR O MOVER · RUEDA PARA ZOOM · ESC PARA CERRAR</p>
+  </dialog>
+</body>
+</html>

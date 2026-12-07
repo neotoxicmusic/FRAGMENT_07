@@ -64,6 +64,11 @@
               <p class="history-kicker">ÚLTIMOS FRAGMENTOS</p>
               <div id="history-list" class="history-list"></div>
             </div>
+            <button id="archive-home-btn" class="archive-home-entry" type="button" aria-controls="archive-panel">
+              <img src="archive3d/assets/ps1/007_septima_crisis.png" alt="" loading="lazy" />
+              <span class="archive-entry-copy"><small>ARCHIVO VISUAL / 2015—2026</small><strong>ARCHIVE_3D</strong><span>11 obras · 3 eras · Galería PS1 interactiva</span></span>
+              <span class="archive-entry-arrow" aria-hidden="true">↗</span>
+            </button>
                       </div>
           <div id="questions-view" class="screen" hidden>
             <div class="section-caption"><span class="eyebrow">01 / EXPERIENCIA</span></div>
@@ -100,6 +105,17 @@
             <div id="random-result" class="random-result" aria-live="polite"></div>
           </div>
         </div>
+        <div id="archive-panel" class="panel-view archive-panel" role="region" aria-label="ARCHIVE_3D, galería de portadas" hidden>
+          <div class="archive-page-head">
+            <div class="archive-page-heading">
+              <span class="archive-page-kicker">FRAGMENT_07 / ARCHIVO VISUAL</span>
+              <h1 id="archive-panel-title" tabindex="-1">ARCHIVE<span>_3D</span></h1>
+              <p>Explorá las once portadas históricas de Neo Toxic. Girá, desplazá y examiná cada obra en 3D.</p>
+            </div>
+            <button type="button" class="archive-back-btn" id="archive-close-btn">← VOLVER</button>
+          </div>
+          <iframe id="archive-iframe" class="archive-iframe" title="ARCHIVE_3D — Galería PS1 interactiva" data-src="archive3d/index.html?embed=1" loading="lazy" allow="fullscreen"></iframe>
+        </div>
         <div id="about-panel" class="panel-view" role="tabpanel" aria-labelledby="about-open-btn" hidden>
           <div class="screen about-screen">
             <div class="section-caption"><span class="eyebrow">04 / ACERCA DE</span><span class="series">CONTEXTO_</span></div>
@@ -119,13 +135,18 @@
                 <p><strong>Jahse</strong> (productor)</p>
                 <p><strong>Kaion, Charly V, Luca Galarza, Leila Caminos, bbymarzo</strong> (cantantes y compositores)</p>
               </div>
+              <div class="archive-about-access">
+                <span>ARCHIVO VISUAL · 2015—2026</span>
+                <p>Recorré la historia visual de Neo Toxic a través de 11 portadas y un visor PS1 interactivo.</p>
+                <button type="button" id="archive-about-btn" class="secondary-btn">ENTRAR A ARCHIVE_3D <span aria-hidden="true">↗</span></button>
+              </div>
               <div class="about-actions"><button class="secondary-btn" id="about-close-btn" type="button">VOLVER A LA EXPERIENCIA <span>↗</span></button></div>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="site-footer"><span>© NEO TOXIC — FRAGMENT_07</span><a href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer">NEO TOXIC ↗</a></footer>
+    <footer class="site-footer"><span>© NEO TOXIC — FRAGMENT_07</span><button type="button" id="archive-footer-btn" class="archive-footer-btn">ARCHIVE_3D ↗</button><a href="https://linktr.ee/neotoxic" target="_blank" rel="noopener noreferrer">NEO TOXIC ↗</a></footer>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>

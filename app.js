@@ -178,21 +178,39 @@
  const focusTop = () => {};
 
  let currentPanel = 'experience';
+ let panelBeforeArchive = 'experience';
  function switchPanel(panel){
    if(currentPanel==='random'&&panel!=='random')window.FRAGMENT07_RANDOM?.cancel();
    currentPanel=panel;
-   const isExp=panel==='experience',isAbout=panel==='about',isRandom=panel==='random';
+   const isExp=panel==='experience',isAbout=panel==='about',isRandom=panel==='random',isArchive=panel==='archive';
    const aboutBtn=$('about-open-btn'),randomBtn=$('random-open-btn');
    aboutBtn.classList.toggle('active',isAbout);
    randomBtn.classList.toggle('active',isRandom);
    aboutBtn.setAttribute('aria-expanded',String(isAbout));
    randomBtn.setAttribute('aria-expanded',String(isRandom));
-   for(const [name,id] of [['experience','experience-panel'],['about','about-panel'],['random','random-panel']]){
+   for(const [name,id] of [['experience','experience-panel'],['about','about-panel'],['random','random-panel'],['archive','archive-panel']]){
      const view=$(id);view.hidden=name!==panel;view.classList.toggle('active',name===panel);
    }
-   if(isRandom){setStateText('AZAR');window.FRAGMENT07_RANDOM?.open();}
+   // La galería ocupa el ancho completo; el USB y el quiz vuelven sin perder su estado.
+   document.querySelector('.main-layout').classList.toggle('archive-open',isArchive);
+   if(isArchive){
+     const frame=$('archive-iframe');
+     if(!frame.hasAttribute('src')) frame.src=frame.dataset.src;
+     setStateText('ARCHIVO');
+   }else if(isRandom){setStateText('AZAR');window.FRAGMENT07_RANDOM?.open();}
    else if(isAbout)setStateText('ARCHIVO');
    else setStateText($('result-view').hidden ? 'EN PROCESO' : 'COMPLETADO');
+ }
+ function openArchive(){
+   if(currentPanel==='archive')return;
+   panelBeforeArchive=currentPanel;
+   switchPanel('archive');
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+ }
+ function closeArchive(){
+   switchPanel(panelBeforeArchive==='archive'?'experience':panelBeforeArchive);
+   window.scrollTo({top:0,behavior:'auto'});
  }
  function setStateText(s) { $('visual-state').textContent=s; }
  function showToast(message) {const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>{t.hidden=true;},2800);}
@@ -324,6 +342,8 @@
  $('random-close-btn').addEventListener('click',()=>switchPanel('experience'));
  $('random-next-btn').addEventListener('click',()=>window.FRAGMENT07_RANDOM?.roll());
  $('about-close-btn').addEventListener('click',()=>switchPanel('experience'));
+ ['archive-home-btn','archive-about-btn','archive-footer-btn'].forEach(id => $(id)?.addEventListener('click',openArchive));
+ $('archive-close-btn').addEventListener('click',closeArchive);
  $('back-btn').addEventListener('click',()=>{if(!transitioning&&index>0){index--;renderQuestion();}});
  $('repeat-btn').addEventListener('click',reset);
  $('result-history-toggle').addEventListener('click',()=>{
